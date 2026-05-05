@@ -1,5 +1,5 @@
 ---
-title: Caribou
-description: BC Caribou prioritization tool
-embed_url: https://biodiversity-pathways.shinyapps.io/bcprioritytool/
+title: Caribou Habitat
+description: Range disturbance and recovery tool
+embed_url: https://analythium.shinyapps.io/range-disturbance-and-recovery-tool/
 ---
