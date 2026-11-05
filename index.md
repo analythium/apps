@@ -28,6 +28,16 @@ Visit the [demos](demos/) page.
 
 ## Instructions
 
+### Adding demo through the GitHub web interface
+
+1. On your computer, put the HTML file inside a folder called `demos`, you can add multiple HTML files to this folder.
+2. Navigate to the repository on GitHub: <https://github.com/analythium/apps>, log in if necessary to gain write access.
+3. Click on the "Add file" button and select "Upload files" to add a demo.
+4. Drag the `demos` folder containing your HTML file into the upload area on GitHub, this will upload the folder and its contents and you will see them listed for confirmation, e.g. `/demos/demo-file-name.html`, etc.
+5. Click on the "Commit changes" button to upload the files to the repository.
+
+### Updating through the command line
+
 Prerequisites:
 
 - Git installed on your system
