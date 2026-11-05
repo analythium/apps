@@ -1,0 +1,146 @@
+<title>Wabamun Data Flow</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: sources on the left, one hub in the middle, three views on the right; curves drawn between measured boxes. */
+:root{
+  --bg:#eef3f4; --panel:#ffffff; --ink:#0d2a33; --muted:#52707a; --line:#9db6bd;
+  --lake:#0e7490; --ochre:#c2780c; --ember:#c2410c; --moss:#3f7d4e;
+  --hub:#0d2a33; --hub-ink:#eaf6f8; --chip:#f6fafb; --edge:#b7cbd1;
+  --disp:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1a1f; --panel:#112a31; --ink:#e6f2f4; --muted:#93b3bb; --line:#3d6572;
+  --lake:#4fc3dc; --ochre:#f0a73a; --ember:#ff8a50; --moss:#7cc68c;
+  --hub:#e6f2f4; --hub-ink:#0b1a1f; --chip:#0f232a; --edge:#2f5361; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1a1f; --panel:#112a31; --ink:#e6f2f4; --muted:#93b3bb; --line:#3d6572;
+  --lake:#4fc3dc; --ochre:#f0a73a; --ember:#ff8a50; --moss:#7cc68c;
+  --hub:#e6f2f4; --hub-ink:#0b1a1f; --chip:#0f232a; --edge:#2f5361; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);margin:0;
+  padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto}
+header{display:grid;gap:8px;margin-bottom:22px}
+.eyebrow{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{font:800 clamp(28px,4.6vw,46px)/1.04 var(--disp);margin:0;text-wrap:balance;max-width:20ch}
+header p{margin:0;max-width:62ch;color:var(--muted);font-size:16px;line-height:1.5}
+#stage{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.7fr) minmax(0,1fr);gap:clamp(40px,9vw,120px);align-items:center;padding:18px 0}
+svg#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.col{display:grid;gap:12px;position:relative;z-index:1;min-width:0}
+.col h2{font:500 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+.node{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border:2px solid var(--edge);border-radius:10px;padding:11px 14px;display:grid;gap:3px;transition:border-color .15s,opacity .15s,background .15s}
+.node:focus-visible{outline:3px solid var(--lake);outline-offset:2px}
+.node b{font:600 15px/1.2 var(--body)}
+.node span{font-size:13px;color:var(--muted);line-height:1.35}
+.node .tag{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.src{--c:var(--ochre);border-left:6px solid var(--c)}
+.out{--c:var(--lake);border-left:6px solid var(--c);padding:14px 16px}
+.out b{font:800 20px/1.1 var(--disp)}
+.out:nth-of-type(2){--c:var(--moss)}
+.out:nth-of-type(3){--c:var(--ember)}
+.hub{background:var(--hub);color:var(--hub-ink);border-radius:18px;padding:22px 18px;text-align:center;display:grid;gap:8px;z-index:1;position:relative}
+.hub .k{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.75}
+.hub b{font:800 clamp(22px,3vw,30px)/1.05 var(--disp)}
+.hub span{font-size:13px;opacity:.85;line-height:1.4}
+.hub .click{margin-top:4px;font:500 12px var(--mono);border:1.5px solid currentColor;border-radius:999px;padding:5px 12px;justify-self:center}
+.dim{opacity:.32}
+.node.on{border-color:var(--c);background:var(--chip)}
+.edge{fill:none;stroke:var(--line);stroke-width:2;opacity:.75;transition:opacity .15s,stroke .15s,stroke-width .15s}
+.edge.flow{stroke-dasharray:6 8;animation:flow 1.4s linear infinite}
+.edge.hot{stroke:var(--c);stroke-width:3.4;opacity:1}
+.edge.dim{opacity:.12}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){.edge.flow{animation:none}}
+#detail{margin-top:20px;background:var(--panel);border:2px solid var(--edge);border-radius:12px;padding:16px 18px;display:grid;gap:6px;min-height:92px}
+#detail .t{font:800 20px var(--disp)}
+#detail p{margin:0;color:var(--muted);line-height:1.5;max-width:80ch}
+#detail .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+#detail .chip{font:500 12px var(--mono);border:1.5px solid var(--edge);border-radius:999px;padding:3px 10px;color:var(--ink)}
+.hint{font:500 12px var(--mono);color:var(--muted);margin-top:10px}
+@media (max-width:760px){
+  #stage{grid-template-columns:minmax(0,1fr);gap:44px}
+  .out b{font-size:18px}
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Paul First Nation · Lake Wabamun</div>
+    <h1>Many sources, one place to look</h1>
+    <p>Papers, PDF tables, sample spreadsheets, mapped data and written notes arrive in different shapes. Each one is cleaned once and then feeds the same app, where it shows up as a map, a trend or a comparison.</p>
+  </header>
+
+  <div id="stage">
+    <svg id="wires" aria-hidden="true"></svg>
+    <div class="col" id="srcs"><h2>Where it came from</h2></div>
+    <div class="col"><div class="hub" id="hub"><div class="k">One app</div><b>Lake Wabamun</b><span>One tree on the left, every source one click away</span><div class="click">1 click</div></div></div>
+    <div class="col" id="outs"><h2>What people see</h2></div>
+  </div>
+
+  <div id="detail" aria-live="polite"></div>
+  <div class="hint">Select a source to follow its line, or a view to see what feeds it. Select it again to clear.</div>
+</div>
+
+<script>
+const OUTS=[
+ {id:'map',t:'Map',s:'Where things are: mines, plants, canals, power lines, reserves and sample points.',d:'Answers "where?". Every source that has a location ends up here, in time order, with the reserve boundary for context.'},
+ {id:'trend',t:'Trend',s:'How things changed: mercury per year, lake water 1982 to 2001.',d:'Answers "when did it change?". Time series from papers and tables are drawn on the same timeline as the power plant start dates.'},
+ {id:'analytics',t:'Analytics',s:'Compare and total: heat maps, isolines, cumulative mercury.',d:'Answers "how much, and compared with what?". Guidelines, heat maps between sample points and cumulative totals sit on top of the clean data.'}
+];
+const SRCS=[
+ {id:'papers',tag:'Papers (PDF)',t:'Mercury and sediment studies',s:'University of Alberta sediment cores, 2002 and 2004 papers',to:['trend','analytics','map'],d:'Mercury deposited on the lake bottom each year, the 2002 sample sites and the cumulative total since 1840. Typed in from the papers and checked against the figures.'},
+ {id:'tables',tag:'PDF tables',t:'Lake water chemistry',s:'Alberta Environment, 1982 to 2001',to:['trend','analytics'],d:'Yearly values for chloride, sulphate, sodium, magnesium, potassium and calcium, turned into one chart with % change since 1982.'},
+ {id:'samples',tag:'Spreadsheet',t:'Soil samples',s:'Zinc and boron at each sampling point',to:['map','analytics'],d:'Sample coordinates and concentrations. Bubble size shows the amount, colour shows above or below the guideline.'},
+ {id:'mapped',tag:'Mapped data',t:'Power lines and reserves',s:'Line routes, reserve boundaries, mines and plants',to:['map'],d:'Outlines and routes that give every other number a place. Pole locations are approximate until field data arrives.'},
+ {id:'text',tag:'Written notes',t:'Lake history and plant dates',s:'Pasted text and timeline notes',to:['map','trend'],d:'Dates for the nation, the mines and each power plant, kept so they can become the story line of the app.'},
+ {id:'figs',tag:'Figures',t:'Charts and screenshots',s:'Read off published figures',to:['trend'],d:'Values read from figures where the paper gave no table, kept with the figure they came from.'}
+];
+const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstChild};
+const srcCol=document.getElementById('srcs'),outCol=document.getElementById('outs');
+SRCS.forEach(s=>{const n=el(`<button class="node src" id="s-${s.id}"><span class="tag">${s.tag}</span><b>${s.t}</b><span>${s.s}</span></button>`);n.onclick=()=>pick('s',s.id);srcCol.appendChild(n)});
+OUTS.forEach(o=>{const n=el(`<button class="node out" id="o-${o.id}"><span class="tag">View</span><b>${o.t}</b><span>${o.s}</span></button>`);n.onclick=()=>pick('o',o.id);outCol.appendChild(n)});
+
+const svg=document.getElementById('wires'),stage=document.getElementById('stage'),hub=document.getElementById('hub');
+let edges=[],sel=null;
+function pt(elm,side,box){const r=elm.getBoundingClientRect();const x=r.left-box.left,y=r.top-box.top;
+  return side==='r'?[x+r.width,y+r.height/2]:side==='l'?[x,y+r.height/2]:side==='b'?[x+r.width/2,y+r.height]:[x+r.width/2,y]}
+function curve(a,b,vert){const [x1,y1]=a,[x2,y2]=b;
+  if(vert){const m=(y2-y1)/2;return `M${x1},${y1} C${x1},${y1+m} ${x2},${y2-m} ${x2},${y2}`}
+  const m=(x2-x1)/2;return `M${x1},${y1} C${x1+m},${y1} ${x2-m},${y2} ${x2},${y2}`}
+function draw(){
+  const box=stage.getBoundingClientRect(),vert=getComputedStyle(stage).gridTemplateColumns.split(' ').length===1;
+  svg.setAttribute('viewBox',`0 0 ${box.width} ${box.height}`);svg.innerHTML='';edges=[];
+  const mk=(d,cls,col)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);p.setAttribute('class','edge flow');svg.appendChild(p);return p};
+  if(!vert)SRCS.forEach(s=>{const n=document.getElementById('s-'+s.id);
+    const p=mk(curve(pt(n,vert?'b':'r',box),pt(hub,vert?'t':'l',box),vert));
+    p.style.setProperty('--c','var(--ochre)');edges.push({p,kind:'s',id:s.id});});
+  OUTS.forEach(o=>{const n=document.getElementById('o-'+o.id);
+    const p=mk(curve(pt(hub,vert?'b':'r',box),pt(n,vert?'t':'l',box),vert));
+    p.style.setProperty('--c',{map:'var(--lake)',trend:'var(--moss)',analytics:'var(--ember)'}[o.id]);edges.push({p,kind:'o',id:o.id});});
+  paint();
+}
+function related(){ if(!sel)return null;
+  if(sel[0]==='s'){const s=SRCS.find(x=>x.id===sel[1]);return {s:[s.id],o:s.to}}
+  return {s:SRCS.filter(x=>x.to.includes(sel[1])).map(x=>x.id),o:[sel[1]]}}
+function paint(){
+  const r=related();
+  edges.forEach(e=>{const on=r&&r[e.kind].includes(e.id);e.p.classList.toggle('hot',!!r&&on);e.p.classList.toggle('dim',!!r&&!on)});
+  SRCS.forEach(s=>{const n=document.getElementById('s-'+s.id);n.classList.toggle('on',!!r&&r.s.includes(s.id));n.classList.toggle('dim',!!r&&!r.s.includes(s.id))});
+  OUTS.forEach(o=>{const n=document.getElementById('o-'+o.id);n.classList.toggle('on',!!r&&r.o.includes(o.id));n.classList.toggle('dim',!!r&&!r.o.includes(o.id))});
+  const d=document.getElementById('detail');
+  if(!sel){d.innerHTML=`<div class="t">${SRCS.length} sources, ${OUTS.length} views, one app</div><p>Every number in the app can be traced back to where it came from. Pick any box above to see the path it takes.</p>`;return}
+  if(sel[0]==='s'){const s=SRCS.find(x=>x.id===sel[1]);
+    d.innerHTML=`<div class="t">${s.t}</div><p>${s.d}</p><div class="chips">${s.to.map(i=>`<span class="chip">feeds ${OUTS.find(o=>o.id===i).t}</span>`).join('')}</div>`}
+  else{const o=OUTS.find(x=>x.id===sel[1]);
+    d.innerHTML=`<div class="t">${o.t}</div><p>${o.d}</p><div class="chips">${SRCS.filter(x=>x.to.includes(o.id)).map(x=>`<span class="chip">${x.t}</span>`).join('')}</div>`}
+}
+function pick(k,id){sel=(sel&&sel[0]===k&&sel[1]===id)?null:[k,id];paint()}
+paint();
+addEventListener('resize',draw);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+draw();
+</script>
