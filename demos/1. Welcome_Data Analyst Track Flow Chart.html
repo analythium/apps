@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en"><head>
+<title>Data Analyst Track Flow Chart</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--bg:#f6f8f7;--fg:#13262c;--muted:#58707a;--line:#cfdadd;--panel:#fff;--on:#fff;
+--c1:#2f8a4a;--c2:#2563eb;--c3:#b8700a;--c4:#c2410c;--n:#3d5a66;--tint:#e6eef1;--sans:system-ui,-apple-system,"Segoe UI",sans-serif;--serif:Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e191d;--fg:#e6f0f2;--muted:#94adb5;--line:#2f4750;--panel:#13262c;--on:#0e191d;--c1:#7cc68c;--c2:#6ea8ff;--c3:#f0a73a;--c4:#ff8a50;--n:#8fb0bd;--tint:#1b2f37;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e191d;--fg:#e6f0f2;--muted:#94adb5;--line:#2f4750;--panel:#13262c;--on:#0e191d;--c1:#7cc68c;--c2:#6ea8ff;--c3:#f0a73a;--c4:#ff8a50;--n:#8fb0bd;--tint:#1b2f37;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);margin:0;padding-block:24px 36px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:74rem;margin:0 auto}
+h1{font:400 clamp(1.6rem,4vw,2.2rem)/1.15 var(--serif);margin:0 0 16px;text-wrap:balance}
+[role=tablist]{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+[role=tab]{all:unset;cursor:pointer;padding:10px 18px;border-radius:10px;font-weight:600;background:var(--panel);border:2px solid var(--col);color:var(--col)}
+[role=tab][aria-selected=true]{background:var(--col);color:var(--on)}
+[role=tab]:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+section.free{background:none;border:0;padding:0}
+section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:110px;position:relative;z-index:1}
+section.free{margin-bottom:0}
+svg#wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#stage{position:relative}
+.edge{fill:none;stroke:var(--fg);opacity:1;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:6 8;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){.edge{animation:none}}
+.after{margin:14px 0 0;text-align:center;font-weight:600}
+.card{background:var(--bg);border-top:6px solid var(--n)}#ce{border-top-color:var(--c1)}#cx{border-top-color:var(--c2)}#cs{border-top-color:var(--c4)}.door{position:relative;z-index:1;background:var(--bg)}
+@media (max-width:700px){svg#wires{display:none}}
+.step{width:34px;height:34px;border-radius:50%;background:var(--col);color:var(--on);font-weight:700;display:grid;place-items:center;margin-bottom:8px}
+h2{font:400 1.5rem/1.2 var(--serif);margin:0 0 4px}
+.lead{color:var(--muted);margin:0 0 20px}
+.vc{display:block;margin-top:6px}
+.yt{text-align:left;font-size:.85rem;color:var(--fg);font-weight:700;margin:0 0 10px 0}
+.pl{position:relative;height:230px;margin-left:26px;border-left:2px solid var(--fg);border-bottom:2px solid var(--fg);background:repeating-linear-gradient(to top,transparent 0,transparent calc(33.33% - 1px),var(--line) calc(33.33% - 1px),var(--line) 33.33%)}
+.tk{position:absolute;left:-30px;transform:translateY(50%);font-size:.82rem;font-weight:600;color:var(--fg);width:22px;text-align:right}
+.cw-row{position:absolute;inset:0;display:flex;gap:10px;padding:0 8px}
+.cw{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.vb{width:72%;background:var(--col);border-radius:5px 5px 0 0;position:relative}
+.vb b{position:absolute;top:-1.3rem;left:0;right:0;text-align:center;font-size:.9rem}
+.xl{display:flex;gap:10px;padding:6px 8px 0;margin-left:26px}
+.xl span{flex:1;min-width:0;text-align:center;font-size:.82rem;font-weight:700;color:var(--fg);line-height:1.2;overflow-wrap:normal}
+.vc>div:empty{display:none}.xt{text-align:center;font-size:.85rem;color:var(--fg);font-weight:700;margin:6px 0 0 26px}
+.cols{display:block}.cols .card{width:50%;min-width:19rem;margin-left:auto;margin-right:auto}@media (max-width:700px){.cols .card{width:100%;min-width:0}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card h3{margin:0 0 12px;font-size:1.05rem}
+.row{display:grid;grid-template-columns:7.5rem 1fr 2.2rem;gap:8px;align-items:center;margin:8px 0;font-size:.95rem}
+.bar{height:18px;border-radius:5px;background:var(--col);width:calc(var(--p)*1%)}
+.row b{font-variant-numeric:tabular-nums;text-align:right}
+.note{color:var(--muted);font-size:.85rem;margin-top:16px}
+.scroll{overflow-x:auto}.tl{min-width:42rem}
+.names,.blocks,.axis{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));column-gap:3px}
+.n{grid-column:span var(--w);font-size:.86rem;font-weight:600;text-align:center;align-self:end;overflow-wrap:anywhere;line-height:1.2}
+.n small{display:block;font-weight:400;color:var(--muted);font-size:.74rem}
+.b{grid-column:span var(--w);height:34px;border-radius:8px;background:var(--col)}
+.names{margin-bottom:6px}.axis{border-top:2px solid var(--line);margin-top:8px}
+.axis span{font-size:.72rem;color:var(--muted);text-align:center;padding-top:6px}
+.cap{text-align:center;color:var(--muted);font-size:.8rem;margin-top:6px}
+.col3{display:flex;flex-direction:column;gap:12px}#cs{padding:12px}#cs h3{font-size:.95rem}.why{margin:0 0 6px;font-size:.88rem;color:var(--fg)}#cs .xl,#cs .cw-row{gap:4px}#cs .xl span{font-size:.72rem}#cs .vb b{font-size:.8rem}.vc.v2 .pl{background:none}.gl{position:absolute;left:0;right:0;height:1px;background:var(--line)}.vb.rg{background:color-mix(in srgb,var(--col) 30%,transparent)}.vb .lo{position:absolute;left:0;right:0;bottom:0;background:var(--col);border-radius:0}
+.vb.no{background:repeating-linear-gradient(45deg,var(--line),var(--line) 6px,transparent 6px,transparent 12px);border:2px solid var(--muted);border-bottom:0}.vb.no b{color:var(--muted)}#cx .vb b{font-size:.72rem}.vb b{white-space:nowrap}.vb.rg b{font-size:.7rem}#cs .xl span{font-size:.66rem}section.intro{background:var(--tint);border-top:6px solid var(--n)}.big{font:400 2.6rem/1 var(--serif);color:var(--c2);margin:14px 0 14px}.one{display:flex;height:44px;border-radius:8px;overflow:hidden;border:2px solid var(--fg)}.one .in{background:var(--c2)}.one .out{background:repeating-linear-gradient(45deg,var(--line),var(--line) 6px,transparent 6px,transparent 12px)}.one .in{border-right:2px solid var(--bg)}.names4{display:flex;margin-top:6px}.names4 span{display:block;min-width:0;padding:0 3px;font-size:.7rem;font-weight:700;line-height:1.2;text-align:center;overflow-wrap:normal;color:var(--c2)}.names4 span.no{color:var(--muted)}.legend{margin-top:14px !important;display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:.8rem;font-weight:700}.legend span{display:block;min-width:0}.dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.dot.a{background:var(--c2)}.dot.b{background:var(--line);border:1px solid var(--fg)}#ce,#cx{padding:12px}#ce h3,#cx h3{font-size:.95rem}#ce .xl span{font-size:.78rem}#cx .xl span{font-size:.68rem}
+.doors{align-items:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);gap:16px}
+.door{background:var(--panel);border:1px solid var(--line);border-top:8px solid var(--col);border-radius:12px;padding:18px}
+.door small{color:var(--col);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem}
+.door h3{font:400 1.4rem/1.2 var(--serif);margin:4px 0 8px}
+.door p{margin:0;color:var(--muted);line-height:1.5}
+.door a{color:var(--c2)}
+@media (max-width:700px){.cols,.doors{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head><body>
+<div class="wrap" id="stage">
+<svg id="wires" aria-hidden="true"></svg>
+<h1>Welcome to the Data Analyst Track</h1>
+<p class="lead" style="color:var(--fg);font-size:1.1rem;margin-bottom:20px">We are glad you are here. This page shows you what this program is about.</p>
+<section class="intro" style="margin-bottom:64px"><h2>Learn what Moroccan employers want</h2>
+<ol style="margin:8px 0 0;padding-left:1.3rem;display:flex;flex-direction:column;gap:6px;font-size:1.05rem"><li><strong>We looked at the market.</strong> We analysed data from 54 job postings in Morocco to see <strong>which skills</strong> employers ask for.</li><li><strong>We built the program around it.</strong> In 24 weeks you will learn these skills: <strong>SQL</strong>, <strong>Power BI</strong>, <strong>Python</strong> and <strong>Excel</strong>.</li><li><strong>Then you choose.</strong> After 24 weeks, the Data Analyst Track opens 3 doors for you: get a job, take the Microsoft exam, or continue to data science.</li></ol></section>
+<section id="p1" role="tabpanel" aria-labelledby="t1">
+ <h2>1. Analysing the &ldquo;Data&rdquo; Jobs in Morocco</h2>
+ <p class="lead" style="color:var(--fg);font-size:1.05rem">We analysed the Moroccan market for data jobs in October 2026. The result: <strong>SQL and Power BI are the top two skills.</strong></p>
+ <div class="cols">
+  <div class="card" id="ca"><h3>Data analyst (18 postings with skills)</h3><div id="ga"></div></div>
+ </div>
+</section>
+<section id="p2" role="tabpanel" aria-labelledby="t2">
+ <h2>2. Your 24 weeks</h2>
+ <p class="lead" style="color:var(--fg);font-size:1.05rem">So we built the program around what employers ask for, based on the job postings we analysed. In 24 weeks you will learn these skills: <strong>SQL</strong>, <strong>Power BI</strong>, <strong>Python</strong> and <strong>Excel</strong>, then build a project dashboard.</p>
+ <div class="scroll"><div class="tl"><div class="names" id="names"></div><div class="blocks" id="blocks"></div><div class="axis" id="axis"></div><div class="cap">Weeks</div></div></div>
+</section>
+<section id="p3" role="tabpanel" style="margin-bottom:0"><h2>3. What can you do after the 24 weeks?</h2><p class="lead" style="color:var(--fg);font-size:1.05rem">After 24 weeks, this track opens 3 doors for you. <strong>Pick one, or combine them.</strong></p>
+  <div class="doors">
+  <div class="door" style="--col:var(--c1)"><small>Door 1</small><h3>Get a job as a junior / entry-level data analyst</h3><p>Apply for entry-level data analyst jobs. Your project dashboard is your proof.</p></div>
+  <div class="door" style="--col:var(--c2)"><small>Door 2</small><h3>Take the Microsoft exam</h3><p>PL-300, Power BI Data Analyst. You will already know most of it. <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-300" target="_blank" rel="noopener">Study guide</a></p></div>
+  <div class="col3"><div class="door" style="--col:var(--c4)"><small>Door 3</small><h3>Learn data science</h3><p>More statistics and machine learning.</p></div></div>
+ </div>
+</section>
+<div class="doors" id="p4" style="margin-top:110px;padding:0 21px;position:relative;z-index:1"><div class="card" id="ce"><h3>Experience asked (17 postings that state it)</h3><p class="why"><strong>9 of 17 ask for 2 years or less.</strong></p><div id="ge"></div></div><div class="card" id="cx"><h3>How much of the exam you will know</h3><p class="why"><strong>The exam has 4 parts. You will learn 3 of them here.</strong></p><div id="gx"></div></div><div class="card" id="cs"><h3>Data scientist jobs ask for</h3><p class="why"><strong>Python and SQL come first, then machine learning.</strong></p><div id="gs"></div></div></div>
+
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const A=[["SQL",12],["Power BI",11],["Python",7],["Excel",6],["DAX",5],["Power Query",5]],S=[["Python",16],["SQL",16],["Machine learning",14],["Databricks",6],["R",6],["Git",5]];
+function bars(id,d,c,tot){const tk=[0,6,12,18].map(v=>`<span class="tk" style="bottom:${v/18*100}%">${v}</span>`).join("");
+$(id).innerHTML=`<div class="vc" style="--col:var(${c})"><div class="yt">Postings</div><div class="pl">${tk}<div class="cw-row">${d.map(x=>`<div class="cw"><div class="vb" style="height:${x[1]/18*100}%"><b>${x[1]}</b></div></div>`).join("")}</div></div><div></div><div class="xl">${d.map(x=>`<span>${x[0]}</span>`).join("")}</div><div></div><div class="xt">Skill</div></div>`}
+bars("ga",A,"--n",18);bars("gs",S,"--c4",18);
+const B=[["Data literacy",2,"--n"],["SQL",4,"--n"],["Python",4,"--n"],["Excel",2,"--n"],["Statistics",3,"--n"],["Visualisation",3,"--n"],["Power BI",4,"--n"],["Project",2,"--n"]];
+$("names").innerHTML=B.map(b=>`<div class="n" style="--w:${b[1]}">${b[0]}<small>${b[1]} wk</small></div>`).join("");
+$("blocks").innerHTML=B.map(b=>`<div class="b" style="--w:${b[1]};--col:var(${b[2]})"></div>`).join("");
+$("axis").innerHTML=Array.from({length:24},(_,i)=>`<span>${i+1}</span>`).join("");
+function vch(id,d,c,max,ticks,yt,xt){const tk=ticks.map(v=>`<span class="tk" style="bottom:${v/max*100}%">${v}</span><i class="gl" style="bottom:${v/max*100}%"></i>`).join("");
+$(id).innerHTML=`<div class="vc v2" style="--col:var(${c})"><div class="yt">${yt}</div><div class="pl">${tk}<div class="cw-row">${d.map(x=>`<div class="cw"><div class="vb${x[2]!=null?" rg":""}${x[4]?" "+x[4]:""}" style="height:${x[1]/max*100}%">${x[2]!=null?`<div class="lo" style="height:${x[2]/x[1]*100}%"></div>`:""}<b>${x[3]||x[1]}</b></div></div>`).join("")}</div></div><div class="xl">${d.map(x=>`<span>${x[0]}</span>`).join("")}</div><div class="xt">${xt}</div></div>`}
+vch("ge",[["0",3],["1",3],["2",3],["3",3],["4",1],["5",4]],"--c1",6,[0,2,4,6],"Postings","Minimum years of experience");
+$("gx").innerHTML='<div class="big">About 80%</div><div class="one">'+[["Prepare data",27.5,1],["Model data",27.5,1],["Visualize &amp; analyze",27.5,1],["Manage &amp; secure",17.5,0]].map(p=>`<div class="${p[2]?"in":"out"}" style="width:${p[1]}%"></div>`).join("")+'</div><div class="names4">'+[["Prepare data",27.5,1],["Model data",27.5,1],["Visualize &amp; analyze",27.5,1],["Manage &amp; secure",17.5,0]].map(p=>`<span class="${p[2]?"":"no"}" style="width:${p[1]}%">${p[0]}</span>`).join("")+'</div><div class="legend"><span><i class="dot a"></i>You will learn it here</span><span><i class="dot b"></i>Study on your own</span></div>';
+const svg=$("wires"),st=$("stage");
+function mk(d,c){const e=document.createElementNS("http://www.w3.org/2000/svg","path");e.setAttribute("d",d);e.setAttribute("class","edge");if(c){e.style.stroke=c;e.setAttribute("marker-end","url(#ar"+c.match(/--(c\d|n)/)[1]+")")}svg.appendChild(e)}
+function defs(){svg.innerHTML='<defs>'+["c1","c2","c4","n"].map(n=>`<marker id="ar${n}" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="15" refY="9" orient="auto"><path d="M1,1 L16,9 L1,17 Z" style="fill:var(--${n})"/></marker>`).join("")+'</defs>'}
+function draw(){const bx=st.getBoundingClientRect();svg.setAttribute("viewBox",`0 0 ${bx.width} ${bx.height}`);svg.innerHTML="";defs();
+ if(getComputedStyle(document.querySelector(".doors")).gridTemplateColumns.split(" ").length===1)return;
+ const r=id=>$(id).getBoundingClientRect(),a=r("ca"),sc=r("cs"),b=r("p2"),T=b.top-bx.top,B=b.bottom-bx.top;
+ const ax=a.left+a.width/2-bx.left;mk(`M${ax},${a.bottom-bx.top} L${ax},${T}`,"var(--n)");
+ const cx=b.left+b.width/2-bx.left,ds=[...document.querySelectorAll(".door")],cols=["var(--c1)","var(--c2)","var(--c4)"];
+ const P3=r("p3").top-bx.top;ds.forEach((d,i)=>{const q=d.getBoundingClientRect(),x2=q.left+q.width/2-bx.left,y2=P3,m=(y2-B)/2;mk(`M${cx},${B} C${cx},${B+m} ${x2},${y2-m} ${x2},${y2}`,cols[i])});
+ const p3=r("p3"),y0=p3.bottom-bx.top;
+ ["ce","cx","cs"].forEach((id,i)=>{const dd=ds[i].getBoundingClientRect(),dx=dd.left+dd.width/2-bx.left,cc=r(id),sx=cc.left+cc.width/2-bx.left,y1=cc.top-bx.top,mm=(y1-y0)/2;
+  mk(`M${dx},${y0} C${dx},${y0+mm} ${sx},${y1-mm} ${sx},${y1}`,cols[i])})}
+addEventListener("resize",draw);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);draw();
+</script>
+
+</body></html>

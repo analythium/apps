@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Analysis Literacy: Introduction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f5;--card:#ffffff;--ink:#16241f;--muted:#5a6b64;--accent:#0f766e;--accent-soft:#d7efeb;--line:#d5ded9;--soft:#eef3f0;
+--pr:#b45309;--red:#b42318;--good:#15803d;--good-soft:#dcf3e3;--bad:#b42318;--bad-soft:#fbe3e0;--bargray:#a9b5af;--hl:#fde047;--hlink:#16241f;
+--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Source Sans 3","Segoe UI",sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1815;--card:#17231f;--ink:#e8f1ed;--muted:#9db0a8;--accent:#4fd1c1;--accent-soft:#17403b;--line:#2b3d37;--soft:#1f2f2a;
+--pr:#fbbf24;--red:#ff8a7d;--good:#6fdc8f;--good-soft:#18362a;--bad:#ff8a7d;--bad-soft:#40201c;--bargray:#5a6b64;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{height:100%;max-width:1000px;margin:0 auto;display:flex;flex-direction:column;padding:0 12px}
+header{flex:0 0 auto;padding:10px 4px 6px}
+header .tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(18px,4.6vw,28px);line-height:1.1;margin:0}
+.body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px}
+.side{display:none}
+.dots{flex:0 0 auto;display:flex;gap:5px;overflow-x:auto;padding:2px 0 4px}
+.dots button{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;padding:0}
+.dots button.on{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.dots button.dn{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.dots button.on.dn{background:var(--accent);color:var(--card);border-color:var(--accent)}
+.where{flex:0 0 auto;font-size:13px;color:var(--muted);font-weight:600}
+.main{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+.scroll{flex:1 1 auto;overflow-y:auto;padding:16px 16px 8px}
+.scroll.full{padding:0;overflow:hidden}
+.scroll.full iframe{width:100%;height:100%;border:0;display:block;border-radius:16px 16px 0 0}
+.nav{flex:0 0 auto;display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.nav button{min-height:42px;padding:6px 12px;white-space:nowrap;font-size:15px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.nav button.primary{background:var(--accent);border-color:var(--accent);color:var(--card)}
+.nav button:disabled{opacity:.35;cursor:not-allowed}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(22px,5vw,28px);line-height:1.15;margin:0 0 8px}
+h3{font-family:var(--display);font-weight:800;font-size:19px;margin:22px 0 8px}
+p{margin:0 0 10px}
+ul{margin:0 0 12px;padding-left:24px}
+li{margin-bottom:4px}
+.sub{color:var(--muted);font-size:15.5px;margin:0 0 12px}
+.red{color:var(--red);font-weight:700}
+.hl{background:var(--hl);color:var(--hlink);padding:1px 9px;border-radius:6px;font-weight:700;white-space:nowrap}
+.k{font-weight:700;margin:0 0 3px}
+.ind{margin:0 0 12px 22px}
+.flow{font-weight:700;margin:0 0 16px}
+table{border-collapse:collapse;margin:2px 0 12px 22px;font-size:16px}
+table.wide{margin-left:0}
+th,td{text-align:left;padding:5px 16px;border:1px solid var(--line)}
+th{background:var(--soft);font-weight:700}
+.chart{display:flex;align-items:flex-start;gap:6px;margin:2px 0 4px 2px;overflow-x:auto;padding-bottom:4px}
+.yax{position:relative;width:28px;flex:0 0 28px}
+.yax span{position:absolute;right:4px;font-size:14px;line-height:20px}
+.plot{position:relative;border-left:1px solid var(--muted);border-bottom:1px solid var(--muted);flex:0 0 auto}
+.grid{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.bar{position:absolute;bottom:0}
+.val{position:absolute;text-align:center;font-weight:700;line-height:20px}
+.xl{position:relative;height:24px;font-size:15px}
+.xl span{position:absolute;text-align:center;white-space:nowrap}
+.q{margin:0 0 14px}
+@media (max-width:759px){.tw{display:none}.tab.ex::before{content:"Ex. "}}
+.duo{display:grid;grid-template-columns:1fr;gap:4px 18px}
+@media (min-width:760px){.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.duo>div{min-width:0}
+.who2{font-weight:700;color:var(--accent);margin:6px 0 4px}
+.duo table{margin-left:0;font-size:15px}
+.duo th,.duo td{padding:5px 10px}
+.pcard{margin:0 0 12px}
+.pt{font-weight:700;margin:0 0 4px}
+.pbox{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 6px}
+.acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0 12px}
+.cbtn{min-height:38px;padding:5px 14px;border-radius:10px;border:1.5px solid var(--accent);background:var(--card);color:var(--accent);font-weight:700;font-size:15px}
+.note{border-left:5px solid var(--accent);background:var(--card);padding:10px 14px;border-radius:8px;margin:12px 0}
+.cbtn.prim{background:var(--accent);color:var(--card)}
+.cmsg{font-size:14px;color:var(--good);font-weight:600}
+.tabs{display:flex;gap:6px;margin:18px 0 12px;border-bottom:2px solid var(--line)}
+.tab{flex:1 1 0;padding:9px 6px;border:1.5px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;background:var(--soft);color:var(--muted);font-weight:700;font-size:15px;margin-bottom:-2px}
+.tab.on{background:var(--card);color:var(--accent);border-color:var(--accent);border-bottom:2px solid var(--card)}
+.opts{display:grid;gap:6px;margin:0 0 6px}
+.opt{text-align:left;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:40px}
+.opt:hover{border-color:var(--accent)}
+.opt.right{border-color:var(--good);background:var(--good-soft);color:var(--good);font-weight:700}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.fb{min-height:1.4em;font-size:15px;font-weight:600;margin:0 0 14px}
+.fb.good{color:var(--good)}.fb.bad{color:var(--bad)}
+.pills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:12px 0}
+.pill{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.pill.done{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.alldone{display:none;background:var(--good-soft);border:1px solid var(--good);color:var(--good);border-radius:12px;padding:10px 14px;font-weight:700}
+.alldone.show{display:block}
+.body{flex-direction:row;gap:8px}
+.dots,.where{display:none}
+.side{display:block;flex:0 0 132px;overflow-y:auto;padding:2px 0 10px}
+.scroll{padding:14px 12px 8px}
+@media (min-width:760px){
+  .body{gap:14px}
+  .side{flex:0 0 250px}
+  .main{margin-bottom:12px}
+  .scroll{padding:22px 26px 10px}
+}
+.si{display:flex;align-items:center;gap:7px;width:100%;text-align:left;font-size:13px;font-weight:700;line-height:1.2;padding:8px 9px;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--ink);margin-bottom:2px}
+.si:hover{background:var(--accent-soft)}
+.si.pr{color:var(--pr)}
+.si.pr:hover:not(.on){border-color:var(--pr)}
+.si.pr.on,.si.pr.step.on{background:var(--pr);color:var(--card)}
+.si.pr.box:not(.on){border-color:var(--pr)}
+.si.pr.box .fn{background:var(--pr);color:var(--card)}
+.si.pr.box.on .fn{background:var(--card);color:var(--pr)}
+.slab{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pr);margin:10px 4px 4px;padding-top:8px;border-top:2px solid var(--pr)}
+
+.si .nb{flex:0 0 24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.si .ck{margin-left:auto;color:var(--good);font-weight:800}
+.si.on{background:var(--accent);color:var(--card)}
+.si.on .nb{background:var(--card)}
+.si.dnx .nb{background:var(--good);color:var(--card)}
+.si.step{margin-left:10px;width:calc(100% - 10px);font-weight:600;font-size:12.5px}
+@media (min-width:760px){.si{font-size:15px;gap:9px}.si.step{margin-left:14px;width:calc(100% - 14px);font-size:14.5px}}
+@media (min-width:760px){
+  .side{display:flex;flex-direction:column;gap:3px;padding:0;margin-bottom:12px;overflow-y:auto;overflow-x:hidden}
+  .si{flex:0 0 auto;min-height:0;max-height:none;margin-bottom:0;padding:9px 10px}
+  .si.box{min-height:0;padding:6px 9px}
+  .slab{flex:none;margin:6px 4px 2px;padding-top:6px}
+}
+@media (min-width:760px){
+  .side{flex:0 0 305px}
+  .si{font-size:17.5px;font-weight:800}
+  .si .nb{flex:0 0 28px;height:28px;font-size:14px}
+  .si.step{font-size:14px;font-weight:600;color:var(--muted);margin-left:22px;width:calc(100% - 22px)}
+  .si.step .nb{flex:0 0 22px;height:22px;font-size:12px}
+  .si.step.on{color:var(--card)}
+}
+/* ===== one type scale for every page (laptop) ===== */
+.scroll{--fs:clamp(18px,2.65vh,22px);font-size:var(--fs);line-height:1.5}
+.scroll h2{font-size:calc(var(--fs)*1.65);margin:0 0 .55em;line-height:1.15}
+.scroll h3{font-size:calc(var(--fs)*1.15);margin:1.1em 0 .4em}
+.scroll p,.scroll li,.scroll .k,.scroll .ind,.scroll .flow,.scroll .who2,.scroll .pt{font-size:var(--fs)}
+.scroll p{margin:0 0 .6em}
+.scroll .k{margin:.9em 0 .2em}
+.scroll h2+.k{margin-top:0}
+.scroll .sub{font-size:calc(var(--fs)*.9);margin:0 0 .6em}
+.scroll ul,.scroll ol{margin:0 0 .7em}
+.scroll li{margin-bottom:.25em}
+.scroll table{font-size:calc(var(--fs)*.95)}
+.scroll .duo table{font-size:calc(var(--fs)*.9)}
+.scroll th,.scroll td{padding:.3em .9em}
+.scroll .tab{font-size:calc(var(--fs)*.95)}
+.scroll .opt{font-size:var(--fs)}
+.scroll .fb,.scroll .cmsg{font-size:calc(var(--fs)*.9)}
+.scroll .pbox,.scroll .cbtn{font-size:calc(var(--fs)*.88)}
+.scroll .xl,.scroll .yax span{font-size:calc(var(--fs)*.85)}
+.scroll .val{font-size:calc(var(--fs)*.9)}
+/* ===== readability fixes ===== */
+.scroll .hl{padding:0 .38em;border-radius:5px;line-height:1.25;font-size:.95em;box-decoration-break:clone}
+.scroll .sub{color:#43544d}
+.arr{vertical-align:-3px;margin:0 2px}
+.si:hover:not(.on){background:transparent;border-color:var(--accent)}
+@media (min-width:760px){
+  .si.step{font-size:15.5px;color:#34453f;font-weight:600}
+  .si.step.on{color:var(--card)}
+  .si.pr.step{color:var(--pr)}
+  .si.pr.step.on{color:var(--card)}
+  .si{font-size:18px}
+}
+.si .sn{font-weight:800;color:var(--accent)}
+.si.on .sn{color:var(--card)}
+.si .lb{flex:1 1 auto}
+.si.dnx .sn{color:var(--good)}
+.si.grp::after{content:"";flex:0 0 auto;margin-left:auto;margin-right:6px;width:8px;height:8px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.si.grp.opn::after{transform:rotate(45deg)}
+@media (min-width:760px){.side{justify-content:flex-start;gap:4px}.si{max-height:none}}
+.si.grp::after{display:none}
+.g6{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.g6 .bx{border:1.5px solid var(--line);border-radius:12px;padding:6px 14px 8px;background:#fbfdfc;min-width:0}
+.g6 .bx .k{margin:4px 0 4px;color:var(--accent)}
+.g6 .bx .ind{margin:0 0 4px}
+.g6 table{margin:0 0 4px;font-size:calc(var(--fs)*.8)}
+.g6 th,.g6 td{padding:1px 10px;line-height:1.35}
+.g6 ul{margin:0 0 4px}
+#tabbody>p.sub{margin:0 0 -4px!important}
+.fc{max-width:500px;margin:10px auto 0;display:flex;flex-direction:column;align-items:stretch}
+.fb6{display:flex;gap:12px;align-items:center;border:1.5px solid var(--accent);border-radius:12px;padding:5px 14px;background:#fbfdfc;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.fb6:hover,.fb6:focus-visible{background:var(--soft,#eef6f3);box-shadow:0 0 0 3px rgba(14,122,111,.18)}
+.fb6 .fn{flex:0 0 auto;width:1.7em;height:1.7em;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.95em}
+.fb6 .ftx{display:flex;flex-direction:column}
+.fb6 .ft{font-weight:800;line-height:1.25}
+.fb6 .fd{color:#43544d;font-size:.8em;line-height:1.25}
+.far{display:flex;justify-content:center;color:var(--accent);height:22px;align-items:center;margin:0}
+.far svg{height:20px;width:auto}
+.scroll .fc{font-size:var(--fs)}
+
+.si.box{border:1.5px solid var(--accent);background:#fbfdfc;border-radius:10px;margin-left:22px;width:calc(100% - 22px);font-size:15px;font-weight:700;color:var(--ink);gap:9px;padding:4px 9px}
+.si.box .fn{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:12.5px;display:inline-flex;align-items:center;justify-content:center}
+.si.box.on{background:var(--accent);color:#fff}
+.si.box.on .fn{background:#fff;color:var(--accent)}
+.si.box:hover:not(.on){background:var(--accent-soft,#e3f1ee)}
+.si.box.dnx .fn{background:var(--good)}
+.sar{flex:0 0 11px;display:flex;justify-content:center;align-items:center;margin-left:22px;color:var(--accent);line-height:0;overflow:hidden}
+.sar svg{height:10px;width:auto}
+@media (max-height:720px){.si.box{font-size:13.5px;padding:2px 8px;min-height:28px}.si.box .lb{line-height:1.1}}
+.si.pr.box .fn{background:var(--pr);color:var(--card)}
+.si.pr.box.on .fn{background:var(--card);color:var(--pr)}
+.si .tg{margin-left:auto;flex:0 0 20px;height:20px;border-radius:6px;border:1.5px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;line-height:1}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <h1>Data Analysis Literacy: Introduction</h1>
+</header>
+<div class="body">
+  <nav class="side" id="side" aria-label="Lessons"></nav>
+  <div class="dots" id="dots" role="group" aria-label="Lessons"></div>
+  <div class="where" id="where"></div>
+  <main class="main">
+    <div class="scroll" id="scroll"></div>
+    <div class="nav"><button type="button" id="back">◀ Back</button><button type="button" id="next" class="primary">Next ▶</button></div>
+  </main>
+</div>
+</div>
+<script>
+(function(){
+function $(i){return document.getElementById(i);}
+var R='var(--red)';
+function hl(t){return '<span class="hl">'+t+'</span>';}
+function red(t){return '<span class="red">'+t+'</span>';}
+function T(cols,rows,wide){
+  var h='<table'+(wide?' class="wide"':'')+'><tr>'+cols.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr>';
+  rows.forEach(function(r){h+='<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';});
+  return h+'</table>';
+}
+function K(t){return '<p class="k">'+t+'</p>';}
+function IND(t,cls){return '<p class="ind'+(cls?' '+cls:'')+'">'+t+'</p>';}
+function UL(items,indent){return '<ul'+(indent?' style="padding-left:44px"':'')+'>'+items.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul>';}
+function chart(labels,values,max,tick,hi,H){
+  var n=values.length, ppu=H/max, barW=n<=3?80:(n<=4?60:40), gap=n<=3?40:(n<=4?30:16), W=gap+n*(barW+gap);
+  var y='<div class="yax" style="height:'+H+'px;margin-top:22px">', g='', b='', x='';
+  for(var t=0;t<=max;t+=tick){ y+='<span style="bottom:'+(t*ppu-10)+'px">'+t+'</span>'; if(t>0) g+='<div class="grid" style="bottom:'+(t*ppu)+'px"></div>'; }
+  y+='</div>';
+  for(var i=0;i<n;i++){
+    var left=gap+i*(barW+gap), h=values[i]*ppu, col=(i===hi)?'var(--accent)':'var(--bargray)';
+    b+='<div class="bar" style="left:'+left+'px;width:'+barW+'px;height:'+h+'px;background:'+col+'"></div>';
+    b+='<div class="val" style="left:'+left+'px;width:'+barW+'px;bottom:'+(h+2)+'px">'+values[i]+'</div>';
+    x+='<span style="left:'+(left-gap/2)+'px;width:'+(barW+gap)+'px">'+labels[i]+'</span>';
+  }
+  return '<div class="chart" role="img" aria-label="Bar chart: '+labels.map(function(l,i){return l+' '+values[i];}).join(', ')+'">'+y+
+    '<div><div class="plot" style="width:'+W+'px;height:'+H+'px;margin-top:22px">'+g+b+'</div><div class="xl" style="width:'+W+'px">'+x+'</div></div></div>';
+}
+
+/* ---------- the three examples ---------- */
+var EX=[
+ {name:'Example 1: Teacher Said and his class',setup:'Suppose a teacher wants to know if there are more females or more males in his class.',qq:'Are there more females or more males in the class?',short:'The class',dline:'the gender of 10 students.',al:'There are more females. There are 6 females and 4 males.',
+  q:'I want to know if there are more females or more males in my class.',
+  ask:['Ask the class','He asks 10 students: "Are you female or male?"'],
+  write:'Write down what they say',
+  cols:['Student','Gender'],types:['text','text'],
+  rows:[['Sara','Female'],['Ali','Male'],['Lina','Female'],['Omar','Male'],['Nora','Female'],['Yassine','Male'],['Mariam','Female'],['Adam','Male'],['Aya','Female'],['Hana','Female']],
+  look:['Females: 6 students','Males: 4 students'],
+  ans:'There are more females. There are 6 females and 4 males.',
+  chart:{labels:['Females','Males'],values:[6,4],max:6,tick:1,hi:0},
+  decision:'Invite more males to join the class, to make it more balanced.'},
+ {name:'Example 2: Teacher Said and the math test',setup:'Suppose a teacher wants to know which student needs more help in math.',qq:'Which student needs more help in math?',short:'The math test',dline:'the math scores of 5 students.',al:'Sara needs more help. She scored 8 out of 20.',
+  q:'I want to know which student needs more help in math.',
+  ask:['Ask the class','He gives 5 students a math test. Each score is out of 20.'],
+  write:'Write down what they got',
+  cols:['Student','Math score (out of 20)'],types:['text','number'],
+  rows:[['Ali','17'],['Sara','8'],['Omar','15'],['Lina','18'],['Yassine','12']],
+  look:['He looks for the lowest score. A score under 10 means the student needs help.','Sara: 8','Everyone else scored 12 or more.'],
+  ans:'Sara needs more help in math.',
+  chart:{labels:['Ali','Sara','Omar','Lina','Yassine'],values:[17,8,15,18,12],max:20,tick:5,hi:1},
+  decision:'Give Sara extra help in math.'},
+ {name:'Example 3: the supermarket owner and the fruits',setup:'Suppose a supermarket owner wants to know which fruit his customers buy the most.',qq:'Which fruit do customers buy the most?',short:'The supermarket',dline:'the fruit bought by 10 customers.',al:'Apples are the most popular. They were bought 5 times out of 10.',
+  q:'I want to know which fruit my customers buy the most.',
+  ask:['Look at the purchases','He looks at the purchases of 10 customers.'],
+  write:'Write down what they bought',
+  cols:['Customer','Fruit bought','Price per kg'],types:['text','text','number'],
+  rows:[['Hamid','Apples','20 DH'],['Nora','Bananas','25 DH'],['Karim','Apples','20 DH'],['Mariam','Oranges','5 DH'],['Adam','Apples','20 DH'],['Salma','Bananas','25 DH'],['Rachid','Apples','20 DH'],['Imane','Oranges','5 DH'],['Youssef','Apples','20 DH'],['Zineb','Bananas','25 DH']],
+  look:['Apples: 5','Bananas: 3','Oranges: 2'],
+  ans:'Apples are the most popular fruit. They were bought 5 times out of 10.',
+  chart:{labels:['Apples','Bananas','Oranges'],values:[5,3,2],max:5,tick:1,hi:0},
+  decision:'Order more apples.'}
+];
+
+var CSV="id,role_group,title,city,employer,exp_min_years,skills,posted_date,source,link\n1,analyst,Data analyst f/h,Casablanca,Sofrecom,4,\"python, sql, java, dataiku, rest apis\",2026-10-13,OneJob.ma,https://www.onejob.ma/job/1252303\n2,analyst,Data analyst junior casablanca,Casablanca,,0,\"excel, data analysis\",2026-10-01,OneJob.ma,https://www.onejob.ma/job/1250559\n3,analyst,Data analyst powerbi,Casablanca,AXA Global Business Services,,\"power bi desktop/service/reporting services, dax, power query, m, power automate, databricks, etl, data lake, data governance\",2026-09-24,OneJob.ma,https://www.onejob.ma/job/1249651\n4,analyst,Data analyst finance,Casablanca,La Centrale Automobile (CAC),3,\"power bi, data warehouse\",2026-09-23,OneJob.ma,https://www.onejob.ma/job/1249557\n5,analyst,Data analyst,Fès,ALTEN,2,\"power bi, dax, power query, data modeling, sql, google bigquery, gcp, data governance, data quality\",2026-09-11,OneJob.ma,https://www.onejob.ma/job/1247739\n6,analyst,Data analyst & ai automation specialist,Marrakech,Cap Agro,1,\"power bi, chatgpt, claude, generative ai tools, ai apis, scripting\",2026-09-09,OneJob.ma,https://www.onejob.ma/job/1247333\n7,analyst,Data engineer/ data analyst,Casablanca,Akkodis,2,\"google cloud platform, bigquery, looker, sql, python\",2026-09-03,OneJob.ma,https://www.onejob.ma/job/1246571\n8,analyst,Data analyst,Rabat,ALTEN,1,\"power bi, dax, power query, power apps, power automate, vba, sql, snowflake, data lake\",2026-08-12,OneJob.ma,https://www.onejob.ma/job/1244268\n9,analyst,Data analyst senior,Casablanca,Manpower,5,\"excel, spss, r, python, power bi, tableau\",2026-08-07,OneJob.ma,https://www.onejob.ma/job/1243740\n10,analyst,Data analyst,Fès,ALTEN,0,\"power bi, dax, power query, power apps, power automate, vba, sql, snowflake, data lake\",2026-07-30,OneJob.ma,https://www.onejob.ma/job/1242752\n11,analyst,Data analyst/mohammedia - casablanca,Casablanca,,,,2026-07-13,OneJob.ma,https://www.onejob.ma/job/1240478\n12,analyst,Stagiaire anapec data analyst,Rabat,Orange Business,0,\"sql, python, pandas, polars, spark, power bi, dax, git, hadoop, excel, llms, deep learning, keras, tensorflow, docker\",2026-07-09,OneJob.ma,https://www.onejob.ma/job/1239983\n13,analyst,Data analyst,Casablanca,La Centrale Automobile (CAC),2,\"sql, data modelling, power bi, power query, ssis, cloud and on-premise databases\",2026-06-16,OneJob.ma,https://www.onejob.ma/job/1236798\n14,analyst,Data analyste confirmé e h/f,Rabat,BTechnologie,3,\"sql, python, tableau, relational databases, data visualization\",2026-06-10,OneJob.ma,https://www.onejob.ma/job/1236198\n15,analyst,Data analyste senior h/f,Casablanca,Sothema,5,\"sql, power bi, excel, data modeling, data visualization, data governance, data quality\",2026-06-08,OneJob.ma,https://www.onejob.ma/job/1235754\n16,analyst,Data analyst,Rabat,BTechnologie,1,\"sql, python, postgresql, postgis, qgis, gis, ftth, ftto, dsl\",2026-05-22,OneJob.ma,https://www.onejob.ma/job/1234271\n17,analyst,Offre de stage – data analyst stage de 6 mois - casablanca,Casablanca,,,\"excel, power bi, sql, python\",2026-05-13,OneJob.ma,https://www.onejob.ma/job/1233102\n18,analyst,Business data analyst,Rabat,Cnexia,3,\"sql, sas, advanced excel, powerpoint, data qa, financial modeling\",2026-05-13,OneJob.ma,https://www.onejob.ma/job/1233037\n19,analyst,Data analyst - casablanca,Casablanca,Newrest group,,\"etl, api, csv, xml, json, kpi design, dashboards, data quality checks\",2026-05-04,OneJob.ma,https://www.onejob.ma/job/1231660\n20,scientist,Data scientist OTA Databricks / PySpark,Fès,ALTEN,1,\"python, databricks, pyspark, sql, machine learning pipelines, power bi, plm\",2026-10-05,OneJob.ma,https://www.onejob.ma/job/1251096\n21,scientist,Data scientist H/F,Casablanca,Sothema,3,\"python, machine learning, deep learning, sql, spark, pyspark, microsoft fabric\",2026-09-23,OneJob.ma,https://www.onejob.ma/job/1249457\n22,scientist,Data scientist OTA,Fès,ALTEN,1,\"python, databricks, pyspark, sql, power bi, ml pipeline design, plm\",2026-09-22,OneJob.ma,https://www.onejob.ma/job/1249270\n23,scientist,Data scientist / Machine Learning Engineer F/H,Rabat,CGI,3,\"python, sql, pandas, numpy, scikit-learn, xgboost, lightgbm, pyspark, spark, databricks, mlflow, docker, ci/cd, git, apis, azure, aws, gcp, llm, rag, embeddings, vector databases\",2026-09-22,OneJob.ma,https://www.onejob.ma/job/1249217\n24,scientist,Data scientist / Ingénieur IA confirmé,Casablanca,La Centrale Automobile (CAC),2,\"python, r, sql, machine learning, deep learning, apis, azure, azure data factory, microsoft fabric, databricks, gpt, ollama, claude, gemini, mlops, ci/cd, containerization\",2026-09-16,OneJob.ma,https://www.onejob.ma/job/1248445\n25,scientist,Data scientist F/H,Casablanca,Sofrecom,5,\"dataiku, machine learning, data science, data preparation, model development, industrialisation\",2026-09-14,OneJob.ma,https://www.onejob.ma/job/1248072\n26,scientist,Senior Data Engineer / Data Scientist H/F – Casa,Casablanca,,4,\"gcp, bigquery, git, looker studio, machine learning\",2026-07-14,OneJob.ma,https://www.onejob.ma/job/1240606\n27,scientist,Data scientist / ML Engineer,Casablanca,Coface,3,\"python, linux, git, ci/cd, docker, kubernetes, cloud, sql, nosql, react, java, apache airflow\",2026-07-14,OneJob.ma,https://www.onejob.ma/job/1240588\n28,scientist,Data scientist / Ingénieur IA,Casablanca,La Centrale Automobile (CAC),2,\"python, r, sql, ml/dl, apis, azure, azure data factory, microsoft fabric, databricks, gpt, ollama, claude, gemini, mlops, dwh/data lake\",2026-06-16,OneJob.ma,https://www.onejob.ma/job/1236799\n29,scientist,Data scientist,Rabat,Cnexia,3,\"python, scikit-learn, pytorch, pandas, advanced sql, ml, deep learning, a/b testing, model serving, feature engineering, data pipelines, drift monitoring\",2026-05-13,OneJob.ma,https://www.onejob.ma/job/1233116\n30,scientist,Data scientist,Rabat,Cnexia,,\"python, pandas, numpy, sql, machine learning, time series forecasting, excel, sas, pytorch, tensorflow, scipy\",2026-05-06,OneJob.ma,https://www.onejob.ma/job/1231955\n31,scientist,Senior Data Scientist,Casablanca,Leyton,5,\"python, java, r, sql, big data frameworks, visualization tools, machine learning, clustering, classification\",2026-04-21,OneJob.ma,https://www.onejob.ma/job/1230016\n32,scientist,Data scientist,Casablanca,,3,\"python, r, sql, power bi\",2026-04-07,OneJob.ma,https://www.onejob.ma/job/1228078\n33,scientist,Data scientist / ML Engineer,Casablanca,Coface,3,\"python, react, java, ml, nlp, clustering, linux, git, ci/cd, docker, kubernetes, airflow, sql, nosql\",2026-03-24,OneJob.ma,https://www.onejob.ma/job/1225949\n34,scientist,Data scientist / Ingénieur IA,Casablanca,La Centrale Automobile (CAC),2,\"python, r, sql, ml/dl, apis, azure, azure data factory, microsoft fabric, databricks, gpt, ollama, claude, gemini, mlops, dwh/data lake\",2026-03-11,OneJob.ma,https://www.onejob.ma/job/1224641\n35,scientist,Data scientist sénior SQL/Python,Rabat,ALTEN,7,\"sql, bigquery, python, gcp, git, dbt, machine learning, deep learning, scrum\",2026-02-13,OneJob.ma,https://www.onejob.ma/job/1221280\n36,scientist,Senior Data Scientist,Casablanca,Leyton,5,\"python, java, r, sql, big data frameworks, visualization tools, machine learning, clustering, classification\",2026-02-04,OneJob.ma,https://www.onejob.ma/job/1220359\n37,scientist,Data scientist angolphone H/F,Rabat,DXC,5,\"python, sql, scala, tensorflow, keras, pytorch, hadoop, spark, kafka\",2025-12-15,OneJob.ma,https://www.onejob.ma/job/1213747\n38,analyst,ingénieur d'État / Data Analyst,Rabat,,,,,Indeed Morocco,https://ma.indeed.com/q-data-analyst-morocco-emplois.html\n39,analyst,Data Analyst,Not stated,Yamed Capital,,,,Indeed Morocco,https://ma.indeed.com/q-data-analyst-morocco-emplois.html\n40,analyst,Data Analyst,Not stated,Attijariwafa Bank,,,,Indeed Morocco,https://ma.indeed.com/q-data-analyst-morocco-emplois.html\n41,analyst,Power BI Reporting & Data Analyst,Casablanca,Swissport,,,,Indeed Morocco,https://ma.indeed.com/q-data-analyst-morocco-emplois.html\n42,analyst,Data Analyst (H/F),Marrakech,ELYAMAJE,,,,Indeed Morocco,https://ma.indeed.com/q-data-analyst-morocco-emplois.html\n43,analyst,\"Data Analyst (Scalian Morocco, Airbus BX project)\",Casablanca,Scalian,,,,Indeed Morocco,https://ma.indeed.com/q-data-analyst-morocco-emplois.html\n44,analyst,IT & Data Analyst INTERN,Casablanca,Smollan,,,,Indeed Morocco,https://ma.indeed.com/q-data-analyst-morocco-emplois.html\n45,analyst,Data Analytics,Casablanca,Babel,,,,Indeed Morocco,https://ma.indeed.com/q-data-analyst-morocco-emplois.html\n46,analyst,Data Analyst,Rabat,ALTEN,,,,Indeed Morocco,https://ma.indeed.com/q-data-analyst-morocco-emplois.html\n47,analyst,Data Analyst,Casablanca,Sii,,,,Indeed Morocco,https://ma.indeed.com/q-data-analyst-morocco-emplois.html\n48,analyst,BI Analyst Junior,Tanger,TRIGO,,,,Indeed Morocco,https://ma.indeed.com/q-data-analyst-morocco-emplois.html\n49,analyst,Data Analyst (H/F),Not stated,TALENT HUB,,,,Indeed Morocco,https://ma.indeed.com/q-data-analyst-morocco-emplois.html\n50,analyst,Data Analyst (H/F),Rabat,,5,,,Indeed Morocco,https://ma.indeed.com/q-data-analyst-morocco-emplois.html\n51,analyst,Consultant Data Analyst,Casablanca,Admiral,,,,Indeed Morocco,https://ma.indeed.com/q-data-analyst-morocco-emplois.html\n52,analyst,Data Analyst (F/H),Casablanca,Sofrecom,,,,Indeed Morocco,https://ma.indeed.com/q-data-analyst-morocco-emplois.html\n53,analyst,Junior Data Analyst - Product,Casablanca,Nuitée,,,,Nuitée (Greenhouse),https://job-boards.eu.greenhouse.io/nuitee/jobs/4971047101\n54,analyst,Data Analyst,Casablanca,CIH Bank,5,,2026-10-07,CIH Bank Careers,https://recrutement.cihbank.ma/610_offre-emploi-data-strategist.html\n";
+var MOROCCO_HTML="<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Data Jobs Dashboard Morocco<\/title>\n<style>:root{color-scheme:light}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}<\/style>\n\n\n<style>\n/* Layout: title, then two columns, one per career. Each column has the same indicators: three tiles, then four charts. */\n:root{--bg:#f5f7f6;--fg:#1b2420;--muted:#5c6964;--line:#d8dfdb;--panel:#ffffff;--a:#1f6f5c;--b:#c2571a;\n--t1:#2f6db5;--t2:#7a4fa3;--t3:#a8780f;--t4:#b3412f;--on:#ffffff;--g1:#1f7a4d;--g1t:#ffffff;--g2:#d9f0e1;--g2t:#14532d;--g2l:#8fcba7;\n--serif:Georgia,\"Times New Roman\",serif;--sans:system-ui,-apple-system,\"Segoe UI\",sans-serif}\n@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){--bg:#111715;--fg:#e5ebe8;--muted:#98a7a1;--line:#2b3632;--panel:#19211e;--a:#5fc2a8;--b:#f0925a;--t1:#6aa6ec;--t2:#b48ae0;--t3:#e0b04a;--t4:#ec8573;--on:#111715;--g1:#5fc28a;--g1t:#0f1f17;--g2:#1f3a2b;--g2t:#b9e8cc;--g2l:#3f7a58;color-scheme:dark}}\n:root[data-theme=\"dark\"]{--bg:#111715;--fg:#e5ebe8;--muted:#98a7a1;--line:#2b3632;--panel:#19211e;--a:#5fc2a8;--b:#f0925a;--t1:#6aa6ec;--t2:#b48ae0;--t3:#e0b04a;--t4:#ec8573;--on:#111715;--g1:#5fc28a;--g1t:#0f1f17;--g2:#1f3a2b;--g2t:#b9e8cc;--g2l:#3f7a58;color-scheme:dark}\nbody{background:var(--bg);color:var(--fg);font-family:var(--sans);line-height:1.45;padding-block:22px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}\n.wrap{max-width:72rem;margin-inline:auto;display:flex;flex-direction:column;gap:16px}\nh1{font-family:var(--serif);font-weight:400;font-size:1.8rem;line-height:1.2;margin:0;text-wrap:balance}\n.sub{color:var(--muted);margin:4px 0 0;max-width:68ch}\n.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;align-items:stretch}\n.cell{min-width:0;display:flex;flex-direction:column}\n.cell>.panel,.cell>.head,.cell>.kpis{flex:1}\n.panel{border-top:4px solid var(--c,var(--line))}\n.who{display:none;font-weight:400;color:var(--muted);font-size:.8rem}\n@media(max-width:52rem){.who{display:inline}}\n.col{display:flex;flex-direction:column;gap:12px;min-width:0}\n.head{border-top:5px solid var(--c);background:var(--panel);border-radius:0 0 8px 8px;border:1px solid var(--line);border-top:5px solid var(--c);padding:10px 14px}\n.head h2{margin:0;font-family:var(--serif);font-weight:400;font-size:1.4rem}\n.head .cnt{font-size:1rem;color:var(--muted);font-family:var(--sans)}\n.head p{margin:0;font-size:.85rem;color:var(--muted)}\n.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}\n.kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}\n.kpi .v{font-family:var(--serif);font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}\n.kpi .k{font-size:.78rem;color:var(--muted)}\n.panel{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px;min-width:0}\n.panel h3{font-size:.95rem;font-weight:600;margin:0}\n.panel .q{font-size:.78rem;color:var(--muted);margin:0 0 4px}\n.chart svg{display:block;width:100%;height:auto}\n.nav{display:flex;gap:6px;flex-wrap:nowrap;align-items:center;overflow-x:auto;scrollbar-width:none}\n.nav::-webkit-scrollbar{display:none}\n.nav .navb{flex:0 0 auto;white-space:nowrap}\n.sh{display:none}\n@media(max-width:34rem){.navb .lb{display:none}.navb[aria-pressed=true] .lb{display:inline}.sh{display:inline;margin-right:3px}.navb[aria-pressed=true] .sh{display:none}.nav .navb{padding:7px 12px}}\n@media(max-width:46rem){.nav{gap:4px}.nav .navb{padding:7px 9px;font-size:.8rem;border-width:1.5px}.arr{display:none}}\n@media(max-width:30rem){.nav .navb{padding:6px 9px;font-size:.78rem}.gap{display:none}}\n@media(max-width:17rem){.nav{gap:3px}.nav .navb{padding:5px 6px!important;font-size:.7rem!important}}\n.arr{color:var(--muted);font-weight:700}\n.gap{flex:1 1 12px}\n.stp{font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:0 0 2px}\n.nextb{align-self:flex-start;margin-top:4px}\n.navb{font:inherit;font-weight:600;color:var(--c);background:var(--panel);border:2px solid var(--c);border-radius:8px;padding:9px 18px;cursor:pointer}\n.navb:hover{background:color-mix(in srgb,var(--c) 12%,var(--panel))}\n.navb[aria-pressed=true]{background:var(--c);color:var(--on)}\n#n1{--c:var(--t1)}#n2{--c:var(--t2)}#n3{--c:var(--t3)}#n4{--c:var(--a)}#n5{--c:var(--t4)}#n6{--c:var(--muted)}\n.navb:focus-visible{outline:2px solid var(--fg);outline-offset:2px}\n.pg{display:flex;flex-direction:column;gap:16px}\n.pg[hidden]{display:none}\n.about h2{font-family:var(--serif);font-weight:400;font-size:1.25rem;margin:0 0 6px}\n.about p,.about li{max-width:68ch}\n.about p{margin:0 0 6px}\n.about ol,.about ul{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}\ntable{border-collapse:collapse;width:100%;font-size:.88rem}\nth,td{text-align:left;vertical-align:top;padding:6px 10px;border-bottom:1px solid var(--line)}\nth{color:var(--muted);font-weight:600;white-space:nowrap}\n.scroll{overflow-x:auto}\n.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}\n.btn{font:inherit;font-size:.9rem;color:var(--fg);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:7px 14px;cursor:pointer;text-decoration:none;display:inline-block}\n.btn.dl1{background:var(--g1);color:var(--g1t);border-color:var(--g1);font-weight:600}\n.btn.dl2{background:var(--g2);color:var(--g2t);border-color:var(--g2l);font-weight:600}\n.btn:hover{filter:brightness(.95)}\n.btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}\n.tall{max-height:30rem;overflow:auto}\n.tall th{position:sticky;top:0;background:var(--panel)}\n.pbox{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:.88rem/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 8px}\n.steps{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:4px}\n.btn.dl2.small{padding:5px 12px;font-size:.85rem}\n.tip{position:fixed;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:.78rem;z-index:9;box-shadow:0 2px 8px rgba(0,0,0,.18)}\n.note{font-size:.8rem;color:var(--muted)}\ndetails{font-size:.88rem}summary{cursor:pointer;color:var(--muted)}ol{margin:6px 0 0;padding-left:1.2rem}\n@media(max-width:52rem){.cols{grid-template-columns:1fr}}\n.embed .nav,.embed .nextb{display:none!important}.hh header{display:none}\n<\/style><\/head><body>\n\n<div class=\"wrap\">\n  <header>\n    <h1>Data jobs in Morocco<\/h1>\n    <p class=\"sub\" style=\"color:var(--fg)\">We used the same process we learned in class, the 6 steps, to answer these questions about data jobs in Morocco, for both the <b>data analyst<\/b> and the <b>data scientist<\/b>:<\/p>\n    <ol class=\"qs\" style=\"margin:6px 0 0;padding-left:1.3rem;font-weight:600\"><li>Where are the jobs?<\/li><li>How much experience do they ask for?<\/li><li>Which skills do they ask for?<\/li><li>Who is hiring?<\/li><\/ol>\n  <\/header>\n  <nav class=\"nav\" aria-label=\"The 6 steps\"><button type=\"button\" class=\"navb\" id=\"n1\" aria-pressed=\"true\">1<span class=\"lb\">. Question<\/span><\/button><span class=\"arr\" aria-hidden=\"true\">\u2192<\/span><button type=\"button\" class=\"navb\" id=\"n2\" aria-pressed=\"false\">2<span class=\"lb\">. Collect<\/span><\/button><span class=\"arr\" aria-hidden=\"true\">\u2192<\/span><button type=\"button\" class=\"navb\" id=\"n3\" aria-pressed=\"false\">3<span class=\"lb\">. Organize<\/span><\/button><span class=\"arr\" aria-hidden=\"true\">\u2192<\/span><button type=\"button\" class=\"navb\" id=\"n4\" aria-pressed=\"false\">4<span class=\"lb\">. Analyze<\/span><\/button><span class=\"arr\" aria-hidden=\"true\">\u2192<\/span><button type=\"button\" class=\"navb\" id=\"n5\" aria-pressed=\"false\">5<span class=\"lb\">. Visualize<\/span><\/button><span class=\"arr\" aria-hidden=\"true\">\u2192<\/span><button type=\"button\" class=\"navb\" id=\"n6\" aria-pressed=\"false\">6<span class=\"lb\">. Answer<\/span><\/button><\/nav>\n  <div class=\"pg about\" id=\"pgQ\">\n    <section class=\"panel\"><h2>Step 1: Define the question<\/h2>\n      <p>We chose 4 questions about data jobs in Morocco, for both the data analyst and the data scientist:<\/p>\n      <ol class=\"steps\"><li>Where are the jobs?<\/li><li>How much experience do they ask for?<\/li><li>Which skills do they ask for?<\/li><li>Who is hiring?<\/li><\/ol><\/section>\n  <\/div>\n  <div class=\"pg about\" id=\"pgN\" hidden>\n    <section class=\"panel\"><h2>Step 4: Analyze the data<\/h2>\n      <p>We looked at the table to answer each question.<\/p>\n      <ol class=\"steps\">\n        <li><b>Where are the jobs?<\/b> We counted the postings per city.<\/li>\n        <li><b>How much experience?<\/b> We took the average of the years asked. Postings that state no years are left out.<\/li>\n        <li><b>Which skills?<\/b> Only postings with a skills list count. A bar is the postings naming the skill divided by those postings.<\/li>\n        <li><b>Who is hiring?<\/b> We counted the postings per employer named. Postings with no named employer are left out.<\/li><\/ol><\/section>\n  <\/div>\n  <div class=\"pg\" id=\"pgD\" hidden>\n  <h2 class=\"eh\" style=\"font-family:var(--serif);font-weight:400;font-size:1.25rem;margin:0\">Step 5: Visualize the answer<\/h2>\n  <div class=\"cols\" id=\"cols\"><\/div>\n  <\/div>\n  <div class=\"pg about\" id=\"pgA\" hidden>\n    <section class=\"panel\"><h2>Step 2: Collect information (data)<\/h2>\n      <p>We collected job postings from the internet.<\/p>\n      <div class=\"scroll\"><table>\n      <tr><th>What<\/th><td>54 postings open on 17 October 2026: 36 data analyst, 18 data scientist<\/td><\/tr>\n      <tr><th>Where from<\/th><td>OneJob.ma (full descriptions), Indeed Morocco (short snippets), CIH Bank and Nuit\u00e9e (their own job pages)<\/td><\/tr>\n      <tr><th>How<\/th><td>We opened each posting, copied the city, experience, skills and employer into a file, then removed repeats and checked for errors<\/td><\/tr>\n      <tr><th>The file<\/th><td><code>jobs_for_class.csv<\/code>, the same data as the table<\/td><\/tr>\n          <\/table><\/div><\/section>\n  <\/div>\n  <div class=\"pg about\" id=\"pgT\" hidden>\n    <section class=\"panel\"><h2>Step 3: Organize the data<\/h2>\n      <p>We organized the data in a table. Now we have a dataset with 54 rows and 10 columns.<\/p>\n      <div class=\"actions\"><a class=\"btn dl1\" href=\"data:text/csv;charset=utf-8,id%2Crole_group%2Ctitle%2Ccity%2Cemployer%2Cexp_min_years%2Cskills%2Cposted_date%2Csource%2Clink%0A1%2Canalyst%2CData%20analyst%20f/h%2CCasablanca%2CSofrecom%2C4%2C%22python%2C%20sql%2C%20java%2C%20dataiku%2C%20rest%20apis%22%2C2026-10-13%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1252303%0A2%2Canalyst%2CData%20analyst%20junior%20casablanca%2CCasablanca%2C%2C0%2C%22excel%2C%20data%20analysis%22%2C2026-10-01%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1250559%0A3%2Canalyst%2CData%20analyst%20powerbi%2CCasablanca%2CAXA%20Global%20Business%20Services%2C%2C%22power%20bi%20desktop/service/reporting%20services%2C%20dax%2C%20power%20query%2C%20m%2C%20power%20automate%2C%20databricks%2C%20etl%2C%20data%20lake%2C%20data%20governance%22%2C2026-09-24%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1249651%0A4%2Canalyst%2CData%20analyst%20finance%2CCasablanca%2CLa%20Centrale%20Automobile%20%28CAC%29%2C3%2C%22power%20bi%2C%20data%20warehouse%22%2C2026-09-23%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1249557%0A5%2Canalyst%2CData%20analyst%2CF%C3%A8s%2CALTEN%2C2%2C%22power%20bi%2C%20dax%2C%20power%20query%2C%20data%20modeling%2C%20sql%2C%20google%20bigquery%2C%20gcp%2C%20data%20governance%2C%20data%20quality%22%2C2026-09-11%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1247739%0A6%2Canalyst%2CData%20analyst%20%26%20ai%20automation%20specialist%2CMarrakech%2CCap%20Agro%2C1%2C%22power%20bi%2C%20chatgpt%2C%20claude%2C%20generative%20ai%20tools%2C%20ai%20apis%2C%20scripting%22%2C2026-09-09%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1247333%0A7%2Canalyst%2CData%20engineer/%20data%20analyst%2CCasablanca%2CAkkodis%2C2%2C%22google%20cloud%20platform%2C%20bigquery%2C%20looker%2C%20sql%2C%20python%22%2C2026-09-03%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1246571%0A8%2Canalyst%2CData%20analyst%2CRabat%2CALTEN%2C1%2C%22power%20bi%2C%20dax%2C%20power%20query%2C%20power%20apps%2C%20power%20automate%2C%20vba%2C%20sql%2C%20snowflake%2C%20data%20lake%22%2C2026-08-12%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1244268%0A9%2Canalyst%2CData%20analyst%20senior%2CCasablanca%2CManpower%2C5%2C%22excel%2C%20spss%2C%20r%2C%20python%2C%20power%20bi%2C%20tableau%22%2C2026-08-07%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1243740%0A10%2Canalyst%2CData%20analyst%2CF%C3%A8s%2CALTEN%2C0%2C%22power%20bi%2C%20dax%2C%20power%20query%2C%20power%20apps%2C%20power%20automate%2C%20vba%2C%20sql%2C%20snowflake%2C%20data%20lake%22%2C2026-07-30%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1242752%0A11%2Canalyst%2CData%20analyst/mohammedia%20-%20casablanca%2CCasablanca%2C%2C%2C%2C2026-07-13%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1240478%0A12%2Canalyst%2CStagiaire%20anapec%20data%20analyst%2CRabat%2COrange%20Business%2C0%2C%22sql%2C%20python%2C%20pandas%2C%20polars%2C%20spark%2C%20power%20bi%2C%20dax%2C%20git%2C%20hadoop%2C%20excel%2C%20llms%2C%20deep%20learning%2C%20keras%2C%20tensorflow%2C%20docker%22%2C2026-07-09%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1239983%0A13%2Canalyst%2CData%20analyst%2CCasablanca%2CLa%20Centrale%20Automobile%20%28CAC%29%2C2%2C%22sql%2C%20data%20modelling%2C%20power%20bi%2C%20power%20query%2C%20ssis%2C%20cloud%20and%20on-premise%20databases%22%2C2026-06-16%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1236798%0A14%2Canalyst%2CData%20analyste%20confirm%C3%A9%20e%20h/f%2CRabat%2CBTechnologie%2C3%2C%22sql%2C%20python%2C%20tableau%2C%20relational%20databases%2C%20data%20visualization%22%2C2026-06-10%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1236198%0A15%2Canalyst%2CData%20analyste%20senior%20h/f%2CCasablanca%2CSothema%2C5%2C%22sql%2C%20power%20bi%2C%20excel%2C%20data%20modeling%2C%20data%20visualization%2C%20data%20governance%2C%20data%20quality%22%2C2026-06-08%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1235754%0A16%2Canalyst%2CData%20analyst%2CRabat%2CBTechnologie%2C1%2C%22sql%2C%20python%2C%20postgresql%2C%20postgis%2C%20qgis%2C%20gis%2C%20ftth%2C%20ftto%2C%20dsl%22%2C2026-05-22%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1234271%0A17%2Canalyst%2COffre%20de%20stage%20%E2%80%93%20data%20analyst%20stage%20de%206%20mois%20-%20casablanca%2CCasablanca%2C%2C%2C%22excel%2C%20power%20bi%2C%20sql%2C%20python%22%2C2026-05-13%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1233102%0A18%2Canalyst%2CBusiness%20data%20analyst%2CRabat%2CCnexia%2C3%2C%22sql%2C%20sas%2C%20advanced%20excel%2C%20powerpoint%2C%20data%20qa%2C%20financial%20modeling%22%2C2026-05-13%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1233037%0A19%2Canalyst%2CData%20analyst%20-%20casablanca%2CCasablanca%2CNewrest%20group%2C%2C%22etl%2C%20api%2C%20csv%2C%20xml%2C%20json%2C%20kpi%20design%2C%20dashboards%2C%20data%20quality%20checks%22%2C2026-05-04%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1231660%0A20%2Cscientist%2CData%20scientist%20OTA%20Databricks%20/%20PySpark%2CF%C3%A8s%2CALTEN%2C1%2C%22python%2C%20databricks%2C%20pyspark%2C%20sql%2C%20machine%20learning%20pipelines%2C%20power%20bi%2C%20plm%22%2C2026-10-05%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1251096%0A21%2Cscientist%2CData%20scientist%20H/F%2CCasablanca%2CSothema%2C3%2C%22python%2C%20machine%20learning%2C%20deep%20learning%2C%20sql%2C%20spark%2C%20pyspark%2C%20microsoft%20fabric%22%2C2026-09-23%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1249457%0A22%2Cscientist%2CData%20scientist%20OTA%2CF%C3%A8s%2CALTEN%2C1%2C%22python%2C%20databricks%2C%20pyspark%2C%20sql%2C%20power%20bi%2C%20ml%20pipeline%20design%2C%20plm%22%2C2026-09-22%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1249270%0A23%2Cscientist%2CData%20scientist%20/%20Machine%20Learning%20Engineer%20F/H%2CRabat%2CCGI%2C3%2C%22python%2C%20sql%2C%20pandas%2C%20numpy%2C%20scikit-learn%2C%20xgboost%2C%20lightgbm%2C%20pyspark%2C%20spark%2C%20databricks%2C%20mlflow%2C%20docker%2C%20ci/cd%2C%20git%2C%20apis%2C%20azure%2C%20aws%2C%20gcp%2C%20llm%2C%20rag%2C%20embeddings%2C%20vector%20databases%22%2C2026-09-22%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1249217%0A24%2Cscientist%2CData%20scientist%20/%20Ing%C3%A9nieur%20IA%20confirm%C3%A9%2CCasablanca%2CLa%20Centrale%20Automobile%20%28CAC%29%2C2%2C%22python%2C%20r%2C%20sql%2C%20machine%20learning%2C%20deep%20learning%2C%20apis%2C%20azure%2C%20azure%20data%20factory%2C%20microsoft%20fabric%2C%20databricks%2C%20gpt%2C%20ollama%2C%20claude%2C%20gemini%2C%20mlops%2C%20ci/cd%2C%20containerization%22%2C2026-09-16%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1248445%0A25%2Cscientist%2CData%20scientist%20F/H%2CCasablanca%2CSofrecom%2C5%2C%22dataiku%2C%20machine%20learning%2C%20data%20science%2C%20data%20preparation%2C%20model%20development%2C%20industrialisation%22%2C2026-09-14%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1248072%0A26%2Cscientist%2CSenior%20Data%20Engineer%20/%20Data%20Scientist%20H/F%20%E2%80%93%20Casa%2CCasablanca%2C%2C4%2C%22gcp%2C%20bigquery%2C%20git%2C%20looker%20studio%2C%20machine%20learning%22%2C2026-07-14%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1240606%0A27%2Cscientist%2CData%20scientist%20/%20ML%20Engineer%2CCasablanca%2CCoface%2C3%2C%22python%2C%20linux%2C%20git%2C%20ci/cd%2C%20docker%2C%20kubernetes%2C%20cloud%2C%20sql%2C%20nosql%2C%20react%2C%20java%2C%20apache%20airflow%22%2C2026-07-14%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1240588%0A28%2Cscientist%2CData%20scientist%20/%20Ing%C3%A9nieur%20IA%2CCasablanca%2CLa%20Centrale%20Automobile%20%28CAC%29%2C2%2C%22python%2C%20r%2C%20sql%2C%20ml/dl%2C%20apis%2C%20azure%2C%20azure%20data%20factory%2C%20microsoft%20fabric%2C%20databricks%2C%20gpt%2C%20ollama%2C%20claude%2C%20gemini%2C%20mlops%2C%20dwh/data%20lake%22%2C2026-06-16%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1236799%0A29%2Cscientist%2CData%20scientist%2CRabat%2CCnexia%2C3%2C%22python%2C%20scikit-learn%2C%20pytorch%2C%20pandas%2C%20advanced%20sql%2C%20ml%2C%20deep%20learning%2C%20a/b%20testing%2C%20model%20serving%2C%20feature%20engineering%2C%20data%20pipelines%2C%20drift%20monitoring%22%2C2026-05-13%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1233116%0A30%2Cscientist%2CData%20scientist%2CRabat%2CCnexia%2C%2C%22python%2C%20pandas%2C%20numpy%2C%20sql%2C%20machine%20learning%2C%20time%20series%20forecasting%2C%20excel%2C%20sas%2C%20pytorch%2C%20tensorflow%2C%20scipy%22%2C2026-05-06%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1231955%0A31%2Cscientist%2CSenior%20Data%20Scientist%2CCasablanca%2CLeyton%2C5%2C%22python%2C%20java%2C%20r%2C%20sql%2C%20big%20data%20frameworks%2C%20visualization%20tools%2C%20machine%20learning%2C%20clustering%2C%20classification%22%2C2026-04-21%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1230016%0A32%2Cscientist%2CData%20scientist%2CCasablanca%2C%2C3%2C%22python%2C%20r%2C%20sql%2C%20power%20bi%22%2C2026-04-07%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1228078%0A33%2Cscientist%2CData%20scientist%20/%20ML%20Engineer%2CCasablanca%2CCoface%2C3%2C%22python%2C%20react%2C%20java%2C%20ml%2C%20nlp%2C%20clustering%2C%20linux%2C%20git%2C%20ci/cd%2C%20docker%2C%20kubernetes%2C%20airflow%2C%20sql%2C%20nosql%22%2C2026-03-24%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1225949%0A34%2Cscientist%2CData%20scientist%20/%20Ing%C3%A9nieur%20IA%2CCasablanca%2CLa%20Centrale%20Automobile%20%28CAC%29%2C2%2C%22python%2C%20r%2C%20sql%2C%20ml/dl%2C%20apis%2C%20azure%2C%20azure%20data%20factory%2C%20microsoft%20fabric%2C%20databricks%2C%20gpt%2C%20ollama%2C%20claude%2C%20gemini%2C%20mlops%2C%20dwh/data%20lake%22%2C2026-03-11%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1224641%0A35%2Cscientist%2CData%20scientist%20s%C3%A9nior%20SQL/Python%2CRabat%2CALTEN%2C7%2C%22sql%2C%20bigquery%2C%20python%2C%20gcp%2C%20git%2C%20dbt%2C%20machine%20learning%2C%20deep%20learning%2C%20scrum%22%2C2026-02-13%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1221280%0A36%2Cscientist%2CSenior%20Data%20Scientist%2CCasablanca%2CLeyton%2C5%2C%22python%2C%20java%2C%20r%2C%20sql%2C%20big%20data%20frameworks%2C%20visualization%20tools%2C%20machine%20learning%2C%20clustering%2C%20classification%22%2C2026-02-04%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1220359%0A37%2Cscientist%2CData%20scientist%20angolphone%20H/F%2CRabat%2CDXC%2C5%2C%22python%2C%20sql%2C%20scala%2C%20tensorflow%2C%20keras%2C%20pytorch%2C%20hadoop%2C%20spark%2C%20kafka%22%2C2025-12-15%2COneJob.ma%2Chttps%3A//www.onejob.ma/job/1213747%0A38%2Canalyst%2Cing%C3%A9nieur%20d%27%C3%89tat%20/%20Data%20Analyst%2CRabat%2C%2C%2C%2C%2CIndeed%20Morocco%2Chttps%3A//ma.indeed.com/q-data-analyst-morocco-emplois.html%0A39%2Canalyst%2CData%20Analyst%2CNot%20stated%2CYamed%20Capital%2C%2C%2C%2CIndeed%20Morocco%2Chttps%3A//ma.indeed.com/q-data-analyst-morocco-emplois.html%0A40%2Canalyst%2CData%20Analyst%2CNot%20stated%2CAttijariwafa%20Bank%2C%2C%2C%2CIndeed%20Morocco%2Chttps%3A//ma.indeed.com/q-data-analyst-morocco-emplois.html%0A41%2Canalyst%2CPower%20BI%20Reporting%20%26%20Data%20Analyst%2CCasablanca%2CSwissport%2C%2C%2C%2CIndeed%20Morocco%2Chttps%3A//ma.indeed.com/q-data-analyst-morocco-emplois.html%0A42%2Canalyst%2CData%20Analyst%20%28H/F%29%2CMarrakech%2CELYAMAJE%2C%2C%2C%2CIndeed%20Morocco%2Chttps%3A//ma.indeed.com/q-data-analyst-morocco-emplois.html%0A43%2Canalyst%2C%22Data%20Analyst%20%28Scalian%20Morocco%2C%20Airbus%20BX%20project%29%22%2CCasablanca%2CScalian%2C%2C%2C%2CIndeed%20Morocco%2Chttps%3A//ma.indeed.com/q-data-analyst-morocco-emplois.html%0A44%2Canalyst%2CIT%20%26%20Data%20Analyst%20INTERN%2CCasablanca%2CSmollan%2C%2C%2C%2CIndeed%20Morocco%2Chttps%3A//ma.indeed.com/q-data-analyst-morocco-emplois.html%0A45%2Canalyst%2CData%20Analytics%2CCasablanca%2CBabel%2C%2C%2C%2CIndeed%20Morocco%2Chttps%3A//ma.indeed.com/q-data-analyst-morocco-emplois.html%0A46%2Canalyst%2CData%20Analyst%2CRabat%2CALTEN%2C%2C%2C%2CIndeed%20Morocco%2Chttps%3A//ma.indeed.com/q-data-analyst-morocco-emplois.html%0A47%2Canalyst%2CData%20Analyst%2CCasablanca%2CSii%2C%2C%2C%2CIndeed%20Morocco%2Chttps%3A//ma.indeed.com/q-data-analyst-morocco-emplois.html%0A48%2Canalyst%2CBI%20Analyst%20Junior%2CTanger%2CTRIGO%2C%2C%2C%2CIndeed%20Morocco%2Chttps%3A//ma.indeed.com/q-data-analyst-morocco-emplois.html%0A49%2Canalyst%2CData%20Analyst%20%28H/F%29%2CNot%20stated%2CTALENT%20HUB%2C%2C%2C%2CIndeed%20Morocco%2Chttps%3A//ma.indeed.com/q-data-analyst-morocco-emplois.html%0A50%2Canalyst%2CData%20Analyst%20%28H/F%29%2CRabat%2C%2C5%2C%2C%2CIndeed%20Morocco%2Chttps%3A//ma.indeed.com/q-data-analyst-morocco-emplois.html%0A51%2Canalyst%2CConsultant%20Data%20Analyst%2CCasablanca%2CAdmiral%2C%2C%2C%2CIndeed%20Morocco%2Chttps%3A//ma.indeed.com/q-data-analyst-morocco-emplois.html%0A52%2Canalyst%2CData%20Analyst%20%28F/H%29%2CCasablanca%2CSofrecom%2C%2C%2C%2CIndeed%20Morocco%2Chttps%3A//ma.indeed.com/q-data-analyst-morocco-emplois.html%0A53%2Canalyst%2CJunior%20Data%20Analyst%20-%20Product%2CCasablanca%2CNuit%C3%A9e%2C%2C%2C%2CNuit%C3%A9e%20%28Greenhouse%29%2Chttps%3A//job-boards.eu.greenhouse.io/nuitee/jobs/4971047101%0A54%2Canalyst%2CData%20Analyst%2CCasablanca%2CCIH%20Bank%2C5%2C%2C2026-10-07%2CCIH%20Bank%20Careers%2Chttps%3A//recrutement.cihbank.ma/610_offre-emploi-data-strategist.html%0A\" download=\"jobs_for_class.csv\" target=\"_blank\" rel=\"noopener\">Open the CSV file<\/a><button type=\"button\" class=\"btn dl2\" id=\"cp\">Copy the data<\/button><span class=\"note\" id=\"cpm\" aria-live=\"polite\"><\/span><\/div>\n      <p class=\"note\">To keep it: open the file and save it, or click Copy and paste into Excel or a text file saved as <code>.csv<\/code>.<\/p><\/section>\n    <section class=\"panel\"><div class=\"scroll tall\"><table id=\"dt\"><\/table><\/div><\/section>\n  <\/div>\n  <div class=\"pg about\" id=\"pgR\" hidden>\n    <section class=\"panel\"><h2 style=\"font-family:var(--serif);font-weight:400;font-size:1.25rem;margin:0 0 6px\">Step 6: Answer the question to make a decision<\/h2>\n    <ol class=\"steps\" style=\"color:var(--t4);font-weight:600\">\n      <li>Where are the jobs? Casablanca has the most: 31 of the 54 postings.<\/li>\n      <li>How much experience? Analysts are asked for 2.5 years on average, scientists for 3.4.<\/li>\n      <li>Which skills? Both ask for SQL. Analysts also ask for Power BI. Scientists also ask for Python and machine learning.<\/li>\n      <li>Who is hiring? ALTEN has the most postings: 7 (4 for analysts, 3 for scientists).<\/li><\/ol>\n    <p style=\"margin:10px 0 0\"><b>Decision:<\/b> To get a data job in Morocco, learn SQL first. Then add Power BI for analyst jobs, or Python and machine learning for scientist jobs. Start the job search in Casablanca.<\/p><\/section>\n  <\/div>\n  \n<\/div>\n<div class=\"tip\" id=\"tip\" hidden><\/div>\n<script>\n(function(){\nvar ROWS=[{\"id\": 1, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": 4, \"emp\": \"Sofrecom\", \"sk\": \"python, sql, java, dataiku, rest apis\", \"title\": \"Data analyst f/h\"}, {\"id\": 2, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": 0, \"emp\": \"\", \"sk\": \"excel, data analysis\", \"title\": \"Data analyst junior casablanca\"}, {\"id\": 3, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": null, \"emp\": \"AXA Global Business Services\", \"sk\": \"power bi desktop/service/reporting services, dax, power query, m, power automate, databricks, etl, data lake, data governance\", \"title\": \"Data analyst powerbi\"}, {\"id\": 4, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": 3, \"emp\": \"La Centrale Automobile (CAC)\", \"sk\": \"power bi, data warehouse\", \"title\": \"Data analyst finance\"}, {\"id\": 5, \"role\": \"analyst\", \"city\": \"F\u00e8s\", \"exp\": 2, \"emp\": \"ALTEN\", \"sk\": \"power bi, dax, power query, data modeling, sql, google bigquery, gcp, data governance, data quality\", \"title\": \"Data analyst\"}, {\"id\": 6, \"role\": \"analyst\", \"city\": \"Marrakech\", \"exp\": 1, \"emp\": \"Cap Agro\", \"sk\": \"power bi, chatgpt, claude, generative ai tools, ai apis, scripting\", \"title\": \"Data analyst & ai automation specialist\"}, {\"id\": 7, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": 2, \"emp\": \"Akkodis\", \"sk\": \"google cloud platform, bigquery, looker, sql, python\", \"title\": \"Data engineer/ data analyst\"}, {\"id\": 8, \"role\": \"analyst\", \"city\": \"Rabat\", \"exp\": 1, \"emp\": \"ALTEN\", \"sk\": \"power bi, dax, power query, power apps, power automate, vba, sql, snowflake, data lake\", \"title\": \"Data analyst\"}, {\"id\": 9, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": 5, \"emp\": \"Manpower\", \"sk\": \"excel, spss, r, python, power bi, tableau\", \"title\": \"Data analyst senior\"}, {\"id\": 11, \"role\": \"analyst\", \"city\": \"F\u00e8s\", \"exp\": 0, \"emp\": \"ALTEN\", \"sk\": \"power bi, dax, power query, power apps, power automate, vba, sql, snowflake, data lake\", \"title\": \"Data analyst\"}, {\"id\": 12, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": null, \"emp\": \"\", \"sk\": \"\", \"title\": \"Data analyst/mohammedia - casablanca\"}, {\"id\": 13, \"role\": \"analyst\", \"city\": \"Rabat\", \"exp\": 0, \"emp\": \"Orange Business\", \"sk\": \"sql, python, pandas, polars, spark, power bi, dax, git, hadoop, excel, llms, deep learning, keras, tensorflow, docker\", \"title\": \"Stagiaire anapec data analyst\"}, {\"id\": 14, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": 2, \"emp\": \"La Centrale Automobile (CAC)\", \"sk\": \"sql, data modelling, power bi, power query, ssis, cloud and on-premise databases\", \"title\": \"Data analyst\"}, {\"id\": 15, \"role\": \"analyst\", \"city\": \"Rabat\", \"exp\": 3, \"emp\": \"BTechnologie\", \"sk\": \"sql, python, tableau, relational databases, data visualization\", \"title\": \"Data analyste confirm\u00e9 e h/f\"}, {\"id\": 16, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": 5, \"emp\": \"Sothema\", \"sk\": \"sql, power bi, excel, data modeling, data visualization, data governance, data quality\", \"title\": \"Data analyste senior h/f\"}, {\"id\": 17, \"role\": \"analyst\", \"city\": \"Rabat\", \"exp\": 1, \"emp\": \"BTechnologie\", \"sk\": \"sql, python, postgresql, postgis, qgis, gis, ftth, ftto, dsl\", \"title\": \"Data analyst\"}, {\"id\": 18, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": null, \"emp\": \"\", \"sk\": \"excel, power bi, sql, python\", \"title\": \"Offre de stage \u2013 data analyst stage de 6 mois - casablanca\"}, {\"id\": 19, \"role\": \"analyst\", \"city\": \"Rabat\", \"exp\": 3, \"emp\": \"Cnexia\", \"sk\": \"sql, sas, advanced excel, powerpoint, data qa, financial modeling\", \"title\": \"Business data analyst\"}, {\"id\": 20, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": null, \"emp\": \"Newrest group\", \"sk\": \"etl, api, csv, xml, json, kpi design, dashboards, data quality checks\", \"title\": \"Data analyst - casablanca\"}, {\"id\": 21, \"role\": \"scientist\", \"city\": \"F\u00e8s\", \"exp\": 1, \"emp\": \"ALTEN\", \"sk\": \"python, databricks, pyspark, sql, machine learning pipelines, power bi, plm\", \"title\": \"Data scientist OTA Databricks / PySpark\"}, {\"id\": 22, \"role\": \"scientist\", \"city\": \"Casablanca\", \"exp\": 3, \"emp\": \"Sothema\", \"sk\": \"python, machine learning, deep learning, sql, spark, pyspark, microsoft fabric\", \"title\": \"Data scientist H/F\"}, {\"id\": 23, \"role\": \"scientist\", \"city\": \"F\u00e8s\", \"exp\": 1, \"emp\": \"ALTEN\", \"sk\": \"python, databricks, pyspark, sql, power bi, ml pipeline design, plm\", \"title\": \"Data scientist OTA\"}, {\"id\": 24, \"role\": \"scientist\", \"city\": \"Rabat\", \"exp\": 3, \"emp\": \"CGI\", \"sk\": \"python, sql, pandas, numpy, scikit-learn, xgboost, lightgbm, pyspark, spark, databricks, mlflow, docker, ci/cd, git, apis, azure, aws, gcp, llm, rag, embeddings, vector databases\", \"title\": \"Data scientist / Machine Learning Engineer F/H\"}, {\"id\": 25, \"role\": \"scientist\", \"city\": \"Casablanca\", \"exp\": 2, \"emp\": \"La Centrale Automobile (CAC)\", \"sk\": \"python, r, sql, machine learning, deep learning, apis, azure, azure data factory, microsoft fabric, databricks, gpt, ollama, claude, gemini, mlops, ci/cd, containerization\", \"title\": \"Data scientist / Ing\u00e9nieur IA confirm\u00e9\"}, {\"id\": 26, \"role\": \"scientist\", \"city\": \"Casablanca\", \"exp\": 5, \"emp\": \"Sofrecom\", \"sk\": \"dataiku, machine learning, data science, data preparation, model development, industrialisation\", \"title\": \"Data scientist F/H\"}, {\"id\": 27, \"role\": \"scientist\", \"city\": \"Casablanca\", \"exp\": 4, \"emp\": \"\", \"sk\": \"gcp, bigquery, git, looker studio, machine learning\", \"title\": \"Senior Data Engineer / Data Scientist H/F \u2013 Casa\"}, {\"id\": 28, \"role\": \"scientist\", \"city\": \"Casablanca\", \"exp\": 3, \"emp\": \"Coface\", \"sk\": \"python, linux, git, ci/cd, docker, kubernetes, cloud, sql, nosql, react, java, apache airflow\", \"title\": \"Data scientist / ML Engineer\"}, {\"id\": 29, \"role\": \"scientist\", \"city\": \"Casablanca\", \"exp\": 2, \"emp\": \"La Centrale Automobile (CAC)\", \"sk\": \"python, r, sql, ml/dl, apis, azure, azure data factory, microsoft fabric, databricks, gpt, ollama, claude, gemini, mlops, dwh/data lake\", \"title\": \"Data scientist / Ing\u00e9nieur IA\"}, {\"id\": 30, \"role\": \"scientist\", \"city\": \"Rabat\", \"exp\": 3, \"emp\": \"Cnexia\", \"sk\": \"python, scikit-learn, pytorch, pandas, advanced sql, ml, deep learning, a/b testing, model serving, feature engineering, data pipelines, drift monitoring\", \"title\": \"Data scientist\"}, {\"id\": 31, \"role\": \"scientist\", \"city\": \"Rabat\", \"exp\": null, \"emp\": \"Cnexia\", \"sk\": \"python, pandas, numpy, sql, machine learning, time series forecasting, excel, sas, pytorch, tensorflow, scipy\", \"title\": \"Data scientist\"}, {\"id\": 32, \"role\": \"scientist\", \"city\": \"Casablanca\", \"exp\": 5, \"emp\": \"Leyton\", \"sk\": \"python, java, r, sql, big data frameworks, visualization tools, machine learning, clustering, classification\", \"title\": \"Senior Data Scientist\"}, {\"id\": 33, \"role\": \"scientist\", \"city\": \"Casablanca\", \"exp\": 3, \"emp\": \"\", \"sk\": \"python, r, sql, power bi\", \"title\": \"Data scientist\"}, {\"id\": 34, \"role\": \"scientist\", \"city\": \"Casablanca\", \"exp\": 3, \"emp\": \"Coface\", \"sk\": \"python, react, java, ml, nlp, clustering, linux, git, ci/cd, docker, kubernetes, airflow, sql, nosql\", \"title\": \"Data scientist / ML Engineer\"}, {\"id\": 35, \"role\": \"scientist\", \"city\": \"Casablanca\", \"exp\": 2, \"emp\": \"La Centrale Automobile (CAC)\", \"sk\": \"python, r, sql, ml/dl, apis, azure, azure data factory, microsoft fabric, databricks, gpt, ollama, claude, gemini, mlops, dwh/data lake\", \"title\": \"Data scientist / Ing\u00e9nieur IA\"}, {\"id\": 36, \"role\": \"scientist\", \"city\": \"Rabat\", \"exp\": 7, \"emp\": \"ALTEN\", \"sk\": \"sql, bigquery, python, gcp, git, dbt, machine learning, deep learning, scrum\", \"title\": \"Data scientist s\u00e9nior SQL/Python\"}, {\"id\": 37, \"role\": \"scientist\", \"city\": \"Casablanca\", \"exp\": 5, \"emp\": \"Leyton\", \"sk\": \"python, java, r, sql, big data frameworks, visualization tools, machine learning, clustering, classification\", \"title\": \"Senior Data Scientist\"}, {\"id\": 38, \"role\": \"scientist\", \"city\": \"Rabat\", \"exp\": 5, \"emp\": \"DXC\", \"sk\": \"python, sql, scala, tensorflow, keras, pytorch, hadoop, spark, kafka\", \"title\": \"Data scientist angolphone H/F\"}, {\"id\": 41, \"role\": \"analyst\", \"city\": \"Rabat\", \"exp\": null, \"emp\": \"\", \"sk\": \"\", \"title\": \"ing\u00e9nieur d'\u00c9tat / Data Analyst\"}, {\"id\": 42, \"role\": \"analyst\", \"city\": \"Not stated\", \"exp\": null, \"emp\": \"Yamed Capital\", \"sk\": \"\", \"title\": \"Data Analyst\"}, {\"id\": 43, \"role\": \"analyst\", \"city\": \"Not stated\", \"exp\": null, \"emp\": \"Attijariwafa Bank\", \"sk\": \"\", \"title\": \"Data Analyst\"}, {\"id\": 44, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": null, \"emp\": \"Swissport\", \"sk\": \"\", \"title\": \"Power BI Reporting & Data Analyst\"}, {\"id\": 45, \"role\": \"analyst\", \"city\": \"Marrakech\", \"exp\": null, \"emp\": \"ELYAMAJE\", \"sk\": \"\", \"title\": \"Data Analyst (H/F)\"}, {\"id\": 46, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": null, \"emp\": \"Scalian\", \"sk\": \"\", \"title\": \"Data Analyst (Scalian Morocco, Airbus BX project)\"}, {\"id\": 47, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": null, \"emp\": \"Smollan\", \"sk\": \"\", \"title\": \"IT & Data Analyst INTERN\"}, {\"id\": 48, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": null, \"emp\": \"Babel\", \"sk\": \"\", \"title\": \"Data Analytics\"}, {\"id\": 49, \"role\": \"analyst\", \"city\": \"Rabat\", \"exp\": null, \"emp\": \"ALTEN\", \"sk\": \"\", \"title\": \"Data Analyst\"}, {\"id\": 50, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": null, \"emp\": \"Sii\", \"sk\": \"\", \"title\": \"Data Analyst\"}, {\"id\": 51, \"role\": \"analyst\", \"city\": \"Tanger\", \"exp\": null, \"emp\": \"TRIGO\", \"sk\": \"\", \"title\": \"BI Analyst Junior\"}, {\"id\": 52, \"role\": \"analyst\", \"city\": \"Not stated\", \"exp\": null, \"emp\": \"TALENT HUB\", \"sk\": \"\", \"title\": \"Data Analyst (H/F)\"}, {\"id\": 53, \"role\": \"analyst\", \"city\": \"Rabat\", \"exp\": 5, \"emp\": \"\", \"sk\": \"\", \"title\": \"Data Analyst (H/F)\"}, {\"id\": 54, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": null, \"emp\": \"Admiral\", \"sk\": \"\", \"title\": \"Consultant Data Analyst\"}, {\"id\": 55, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": null, \"emp\": \"Sofrecom\", \"sk\": \"\", \"title\": \"Data Analyst (F/H)\"}, {\"id\": 56, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": null, \"emp\": \"Nuit\u00e9e\", \"sk\": \"\", \"title\": \"Junior Data Analyst - Product\"}, {\"id\": 57, \"role\": \"analyst\", \"city\": \"Casablanca\", \"exp\": 5, \"emp\": \"CIH Bank\", \"sk\": \"\", \"title\": \"Data Analyst\"}];\nvar NS=\"http://www.w3.org/2000/svg\";\nvar CAR=[{k:\"analyst\",label:\"Data analyst\",sub:\"Turns data into reports and answers\",c:\"--a\"},{k:\"scientist\",label:\"Data scientist\",sub:\"Builds models that find patterns and predict\",c:\"--b\"}];\nvar SK=[[\"SQL\",/\\bsql\\b/],[\"Python\",/python/],[\"Power BI\",/power bi/],[\"Excel\",/excel/],[\"Power Query\",/power query/],[\"DAX\",/\\bdax\\b/],[\"Power Automate\",/power automate/],[\"Data governance\",/data governance/],[\"Data lake\",/data lake/],[\"Tableau\",/tableau/],[\"VBA\",/\\bvba\\b/],[\"Snowflake\",/snowflake/],[\"ETL\",/\\betl\\b/],[\"Machine learning\",/machine learning|\\bml\\b/],[\"Deep learning\",/deep learning/],[\"Databricks\",/databricks/],[\"R\",null],[\"Git\",/\\bgit\\b/],[\"PySpark\",/pyspark/],[\"Azure\",/azure/],[\"Docker\",/docker/]];\nfunction hasSk(r,s){if(!r.sk)return false;if(!s[1])return r.sk.split(/[,;\\/]/).map(function(t){return t.trim();}).indexOf(\"r\")>=0;return s[1].test(r.sk);}\nfunction $(i){return document.getElementById(i);}\nfunction el(s,n,a,t){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;s.appendChild(e);return e;}\nvar tip=$(\"tip\");\nfunction showTip(ev,t){tip.hidden=false;tip.textContent=t;tip.style.left=Math.min(ev.clientX+12,window.innerWidth-tip.offsetWidth-8)+\"px\";tip.style.top=(ev.clientY+14)+\"px\";}\nfunction median(a){a=a.slice().sort(function(x,y){return x-y;});var n=a.length;return n?(n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2):null;}\nfunction count(rs,f){var m={};rs.forEach(function(r){var k=f(r);if(k==null||k===\"\")return;m[k]=(m[k]||0)+1;});return Object.keys(m).map(function(k){return [k,m[k]];});}\nfunction hbar(host,data,col,fmt,max,unitLabel){\n  var W=560,m={t:4,r:80,b:22,l:0},lw=0;data.forEach(function(d){lw=Math.max(lw,d[0].length*6.6);});m.l=Math.min(170,lw+12);\n  var rh=26,H=m.t+m.b+rh*data.length,svg=document.createElementNS(NS,\"svg\");\n  var x=function(v){return m.l+(W-m.l-m.r)*v/max;},step=max<=1?.25:(max>20?10:(max>8?4:2));\n  for(var u=0;u<=max+1e-9;u+=step){el(svg,\"line\",{x1:x(u),x2:x(u),y1:m.t,y2:H-m.b,stroke:\"var(--line)\",fill:\"none\"});el(svg,\"text\",{x:x(u),y:H-m.b+14,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--muted)\"},max<=1?Math.round(u*100)+\"%\":u);}\n  data.forEach(function(d,i){var y0=m.t+i*rh;\n    el(svg,\"text\",{x:m.l-7,y:y0+rh/2,dy:\".35em\",\"text-anchor\":\"end\",\"font-size\":12,fill:\"var(--fg)\"},d[0]);\n    el(svg,\"rect\",{x:m.l,y:y0+4,width:Math.max(0,x(d[1])-m.l),height:rh-8,rx:3,fill:\"var(--\"+col+\")\"});\n    el(svg,\"text\",{x:x(d[1])+5,y:y0+rh/2,dy:\".35em\",\"font-size\":11,fill:\"var(--muted)\"},fmt(d));\n    var h=el(svg,\"rect\",{x:0,y:y0,width:W,height:rh,fill:\"transparent\"});\n    h.addEventListener(\"mousemove\",function(ev){showTip(ev,d[0]+\": \"+(d[2]||fmt(d)));});h.addEventListener(\"mouseleave\",function(){tip.hidden=true;});});\n  svg.setAttribute(\"viewBox\",\"0 0 \"+W+\" \"+H);host.appendChild(svg);\n}\nfunction vbar(host,data,col,max){\n  var W=560,H=210,m={t:14,r:6,b:34,l:26},band=(W-m.l-m.r)/data.length,svg=document.createElementNS(NS,\"svg\");\n  var y=function(v){return H-m.b-(H-m.b-m.t)*v/max;},step=max>8?4:2;\n  for(var v=0;v<=max;v+=step){el(svg,\"line\",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:\"var(--line)\",fill:\"none\"});el(svg,\"text\",{x:m.l-5,y:y(v),dy:\".35em\",\"text-anchor\":\"end\",\"font-size\":11,fill:\"var(--muted)\"},v);}\n  data.forEach(function(d,i){var x0=m.l+band*i+band*.2,w=band*.6;\n    el(svg,\"rect\",{x:x0,y:y(d[1]),width:w,height:Math.max(0,y(0)-y(d[1])),rx:3,fill:\"var(--\"+col+\")\"});\n    if(d[1]>0)el(svg,\"text\",{x:x0+w/2,y:y(d[1])-4,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--muted)\"},d[1]);\n    el(svg,\"text\",{x:x0+w/2,y:H-m.b+15,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--fg)\"},d[0]);\n    var h=el(svg,\"rect\",{x:m.l+band*i,y:m.t,width:band,height:H-m.b-m.t,fill:\"transparent\"});\n    h.addEventListener(\"mousemove\",function(ev){showTip(ev,d[0]+\" years: \"+d[1]+\" postings\");});h.addEventListener(\"mouseleave\",function(){tip.hidden=true;});});\n  el(svg,\"text\",{x:(m.l+W-m.r)/2,y:H-2,\"text-anchor\":\"middle\",\"font-size\":11,fill:\"var(--muted)\"},\"Minimum years asked (6+ grouped)\");\n  svg.setAttribute(\"viewBox\",\"0 0 \"+W+\" \"+H);host.appendChild(svg);\n}\nvar DATA=CAR.map(function(c){\n  var rs=ROWS.filter(function(r){return r.role===c.k;}),yrs=rs.map(function(r){return r.exp;}).filter(function(v){return v!=null;}),ws=rs.filter(function(r){return r.sk;});\n  var cities=count(rs,function(r){return r.city;}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0]);}).slice(0,6);\n  var bins=[0,1,2,3,4,5,6].map(function(y){return [y===6?\"6+\":String(y),rs.filter(function(r){return r.exp!=null&&Math.min(Math.floor(r.exp),6)===y;}).length];});\n  var skills=SK.map(function(s){var n=ws.filter(function(r){return hasSk(r,s);}).length;return [s[0],ws.length?n/ws.length:0,n+\" of \"+ws.length+\" postings\",n];}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0]);}).slice(0,8);\n  var emps=count(rs,function(r){return r.emp;}).sort(function(a,b){return b[1]-a[1]||a[0].localeCompare(b[0]);}).slice(0,6);\n  return {c:c,n:rs.length,med:median(yrs),pct:rs.length?Math.round(100*ws.length/rs.length):0,cities:cities,bins:bins,skills:skills,emps:emps,ws:ws.length};});\nvar host=$(\"cols\");\nfunction mx(f){return Math.max(4,Math.max.apply(null,DATA.map(f)));}\nvar MC=mx(function(d){return d.cities[0][1];}),ME=mx(function(d){return Math.max.apply(null,d.bins.map(function(b){return b[1];}));}),MP=mx(function(d){return d.emps[0][1];});\nvar ROWDEFS=[\n {kind:\"head\",html:function(d){return '<div class=\"head\" style=\"--c:var('+d.c.c+')\"><h2>'+d.c.label+' <span class=\"cnt\">('+d.n+' postings)<\/span><\/h2><p>'+d.c.sub+'<\/p><\/div>';}},\n {kind:\"city\",t:\"Where are the jobs?\",q:function(){return \"Postings per city\";},draw:function(h,d,cc){hbar(h,d.cities,cc,function(x){return String(x[1]);},MC);}},\n {kind:\"exp\",t:\"How much experience?\",q:function(){return \"Postings by minimum years asked, where stated\";},draw:function(h,d,cc){vbar(h,d.bins,cc,ME);}},\n {kind:\"skill\",t:\"Which skills?\",q:function(d){return \"Share of the \"+d.ws+\" postings that list skills\";},draw:function(h,d,cc){hbar(h,d.skills,cc,function(x){return Math.round(x[1]*100)+\"% (\"+x[3]+\")\";},1);}},\n {kind:\"emp\",t:\"Who is hiring?\",q:function(){return \"Postings per named employer\";},draw:function(h,d,cc){hbar(h,d.emps,cc,function(x){return String(x[1]);},MP);}}];\nROWDEFS.forEach(function(rd){\n  DATA.forEach(function(d){\n    var cell=document.createElement(\"div\");cell.className=\"cell \"+rd.kind;\n    if(rd.html){cell.innerHTML=rd.html(d);}\n    else{cell.innerHTML='<section class=\"panel\" style=\"--c:var('+d.c.c+')\"><h3>'+rd.t+' <span class=\"who\">'+d.c.label+'<\/span><\/h3><p class=\"q\">'+rd.q(d)+'<\/p><div class=\"chart\"><\/div><\/section>';\n      rd.draw(cell.querySelector(\".chart\"),d,d.c.c.slice(2));}\n    host.appendChild(cell);});});\n})();\n(function(){\nvar DT=[[\"1\", \"analyst\", \"Data analyst f/h\", \"Casablanca\", \"Sofrecom\", \"4\", \"python, sql, java, dataiku, rest apis\", \"2026-10-13\", \"OneJob.ma\", \"https://www.onejob.ma/job/1252303\"], [\"2\", \"analyst\", \"Data analyst junior casablanca\", \"Casablanca\", \"\", \"0\", \"excel, data analysis\", \"2026-10-01\", \"OneJob.ma\", \"https://www.onejob.ma/job/1250559\"], [\"3\", \"analyst\", \"Data analyst powerbi\", \"Casablanca\", \"AXA Global Business Services\", \"\", \"power bi desktop/service/reporting services, dax, power query, m, power automate, databricks, etl, data lake, data governance\", \"2026-09-24\", \"OneJob.ma\", \"https://www.onejob.ma/job/1249651\"], [\"4\", \"analyst\", \"Data analyst finance\", \"Casablanca\", \"La Centrale Automobile (CAC)\", \"3\", \"power bi, data warehouse\", \"2026-09-23\", \"OneJob.ma\", \"https://www.onejob.ma/job/1249557\"], [\"5\", \"analyst\", \"Data analyst\", \"F\u00e8s\", \"ALTEN\", \"2\", \"power bi, dax, power query, data modeling, sql, google bigquery, gcp, data governance, data quality\", \"2026-09-11\", \"OneJob.ma\", \"https://www.onejob.ma/job/1247739\"], [\"6\", \"analyst\", \"Data analyst & ai automation specialist\", \"Marrakech\", \"Cap Agro\", \"1\", \"power bi, chatgpt, claude, generative ai tools, ai apis, scripting\", \"2026-09-09\", \"OneJob.ma\", \"https://www.onejob.ma/job/1247333\"], [\"7\", \"analyst\", \"Data engineer/ data analyst\", \"Casablanca\", \"Akkodis\", \"2\", \"google cloud platform, bigquery, looker, sql, python\", \"2026-09-03\", \"OneJob.ma\", \"https://www.onejob.ma/job/1246571\"], [\"8\", \"analyst\", \"Data analyst\", \"Rabat\", \"ALTEN\", \"1\", \"power bi, dax, power query, power apps, power automate, vba, sql, snowflake, data lake\", \"2026-08-12\", \"OneJob.ma\", \"https://www.onejob.ma/job/1244268\"], [\"9\", \"analyst\", \"Data analyst senior\", \"Casablanca\", \"Manpower\", \"5\", \"excel, spss, r, python, power bi, tableau\", \"2026-08-07\", \"OneJob.ma\", \"https://www.onejob.ma/job/1243740\"], [\"10\", \"analyst\", \"Data analyst\", \"F\u00e8s\", \"ALTEN\", \"0\", \"power bi, dax, power query, power apps, power automate, vba, sql, snowflake, data lake\", \"2026-07-30\", \"OneJob.ma\", \"https://www.onejob.ma/job/1242752\"], [\"11\", \"analyst\", \"Data analyst/mohammedia - casablanca\", \"Casablanca\", \"\", \"\", \"\", \"2026-07-13\", \"OneJob.ma\", \"https://www.onejob.ma/job/1240478\"], [\"12\", \"analyst\", \"Stagiaire anapec data analyst\", \"Rabat\", \"Orange Business\", \"0\", \"sql, python, pandas, polars, spark, power bi, dax, git, hadoop, excel, llms, deep learning, keras, tensorflow, docker\", \"2026-07-09\", \"OneJob.ma\", \"https://www.onejob.ma/job/1239983\"], [\"13\", \"analyst\", \"Data analyst\", \"Casablanca\", \"La Centrale Automobile (CAC)\", \"2\", \"sql, data modelling, power bi, power query, ssis, cloud and on-premise databases\", \"2026-06-16\", \"OneJob.ma\", \"https://www.onejob.ma/job/1236798\"], [\"14\", \"analyst\", \"Data analyste confirm\u00e9 e h/f\", \"Rabat\", \"BTechnologie\", \"3\", \"sql, python, tableau, relational databases, data visualization\", \"2026-06-10\", \"OneJob.ma\", \"https://www.onejob.ma/job/1236198\"], [\"15\", \"analyst\", \"Data analyste senior h/f\", \"Casablanca\", \"Sothema\", \"5\", \"sql, power bi, excel, data modeling, data visualization, data governance, data quality\", \"2026-06-08\", \"OneJob.ma\", \"https://www.onejob.ma/job/1235754\"], [\"16\", \"analyst\", \"Data analyst\", \"Rabat\", \"BTechnologie\", \"1\", \"sql, python, postgresql, postgis, qgis, gis, ftth, ftto, dsl\", \"2026-05-22\", \"OneJob.ma\", \"https://www.onejob.ma/job/1234271\"], [\"17\", \"analyst\", \"Offre de stage \u2013 data analyst stage de 6 mois - casablanca\", \"Casablanca\", \"\", \"\", \"excel, power bi, sql, python\", \"2026-05-13\", \"OneJob.ma\", \"https://www.onejob.ma/job/1233102\"], [\"18\", \"analyst\", \"Business data analyst\", \"Rabat\", \"Cnexia\", \"3\", \"sql, sas, advanced excel, powerpoint, data qa, financial modeling\", \"2026-05-13\", \"OneJob.ma\", \"https://www.onejob.ma/job/1233037\"], [\"19\", \"analyst\", \"Data analyst - casablanca\", \"Casablanca\", \"Newrest group\", \"\", \"etl, api, csv, xml, json, kpi design, dashboards, data quality checks\", \"2026-05-04\", \"OneJob.ma\", \"https://www.onejob.ma/job/1231660\"], [\"20\", \"scientist\", \"Data scientist OTA Databricks / PySpark\", \"F\u00e8s\", \"ALTEN\", \"1\", \"python, databricks, pyspark, sql, machine learning pipelines, power bi, plm\", \"2026-10-05\", \"OneJob.ma\", \"https://www.onejob.ma/job/1251096\"], [\"21\", \"scientist\", \"Data scientist H/F\", \"Casablanca\", \"Sothema\", \"3\", \"python, machine learning, deep learning, sql, spark, pyspark, microsoft fabric\", \"2026-09-23\", \"OneJob.ma\", \"https://www.onejob.ma/job/1249457\"], [\"22\", \"scientist\", \"Data scientist OTA\", \"F\u00e8s\", \"ALTEN\", \"1\", \"python, databricks, pyspark, sql, power bi, ml pipeline design, plm\", \"2026-09-22\", \"OneJob.ma\", \"https://www.onejob.ma/job/1249270\"], [\"23\", \"scientist\", \"Data scientist / Machine Learning Engineer F/H\", \"Rabat\", \"CGI\", \"3\", \"python, sql, pandas, numpy, scikit-learn, xgboost, lightgbm, pyspark, spark, databricks, mlflow, docker, ci/cd, git, apis, azure, aws, gcp, llm, rag, embeddings, vector databases\", \"2026-09-22\", \"OneJob.ma\", \"https://www.onejob.ma/job/1249217\"], [\"24\", \"scientist\", \"Data scientist / Ing\u00e9nieur IA confirm\u00e9\", \"Casablanca\", \"La Centrale Automobile (CAC)\", \"2\", \"python, r, sql, machine learning, deep learning, apis, azure, azure data factory, microsoft fabric, databricks, gpt, ollama, claude, gemini, mlops, ci/cd, containerization\", \"2026-09-16\", \"OneJob.ma\", \"https://www.onejob.ma/job/1248445\"], [\"25\", \"scientist\", \"Data scientist F/H\", \"Casablanca\", \"Sofrecom\", \"5\", \"dataiku, machine learning, data science, data preparation, model development, industrialisation\", \"2026-09-14\", \"OneJob.ma\", \"https://www.onejob.ma/job/1248072\"], [\"26\", \"scientist\", \"Senior Data Engineer / Data Scientist H/F \u2013 Casa\", \"Casablanca\", \"\", \"4\", \"gcp, bigquery, git, looker studio, machine learning\", \"2026-07-14\", \"OneJob.ma\", \"https://www.onejob.ma/job/1240606\"], [\"27\", \"scientist\", \"Data scientist / ML Engineer\", \"Casablanca\", \"Coface\", \"3\", \"python, linux, git, ci/cd, docker, kubernetes, cloud, sql, nosql, react, java, apache airflow\", \"2026-07-14\", \"OneJob.ma\", \"https://www.onejob.ma/job/1240588\"], [\"28\", \"scientist\", \"Data scientist / Ing\u00e9nieur IA\", \"Casablanca\", \"La Centrale Automobile (CAC)\", \"2\", \"python, r, sql, ml/dl, apis, azure, azure data factory, microsoft fabric, databricks, gpt, ollama, claude, gemini, mlops, dwh/data lake\", \"2026-06-16\", \"OneJob.ma\", \"https://www.onejob.ma/job/1236799\"], [\"29\", \"scientist\", \"Data scientist\", \"Rabat\", \"Cnexia\", \"3\", \"python, scikit-learn, pytorch, pandas, advanced sql, ml, deep learning, a/b testing, model serving, feature engineering, data pipelines, drift monitoring\", \"2026-05-13\", \"OneJob.ma\", \"https://www.onejob.ma/job/1233116\"], [\"30\", \"scientist\", \"Data scientist\", \"Rabat\", \"Cnexia\", \"\", \"python, pandas, numpy, sql, machine learning, time series forecasting, excel, sas, pytorch, tensorflow, scipy\", \"2026-05-06\", \"OneJob.ma\", \"https://www.onejob.ma/job/1231955\"], [\"31\", \"scientist\", \"Senior Data Scientist\", \"Casablanca\", \"Leyton\", \"5\", \"python, java, r, sql, big data frameworks, visualization tools, machine learning, clustering, classification\", \"2026-04-21\", \"OneJob.ma\", \"https://www.onejob.ma/job/1230016\"], [\"32\", \"scientist\", \"Data scientist\", \"Casablanca\", \"\", \"3\", \"python, r, sql, power bi\", \"2026-04-07\", \"OneJob.ma\", \"https://www.onejob.ma/job/1228078\"], [\"33\", \"scientist\", \"Data scientist / ML Engineer\", \"Casablanca\", \"Coface\", \"3\", \"python, react, java, ml, nlp, clustering, linux, git, ci/cd, docker, kubernetes, airflow, sql, nosql\", \"2026-03-24\", \"OneJob.ma\", \"https://www.onejob.ma/job/1225949\"], [\"34\", \"scientist\", \"Data scientist / Ing\u00e9nieur IA\", \"Casablanca\", \"La Centrale Automobile (CAC)\", \"2\", \"python, r, sql, ml/dl, apis, azure, azure data factory, microsoft fabric, databricks, gpt, ollama, claude, gemini, mlops, dwh/data lake\", \"2026-03-11\", \"OneJob.ma\", \"https://www.onejob.ma/job/1224641\"], [\"35\", \"scientist\", \"Data scientist s\u00e9nior SQL/Python\", \"Rabat\", \"ALTEN\", \"7\", \"sql, bigquery, python, gcp, git, dbt, machine learning, deep learning, scrum\", \"2026-02-13\", \"OneJob.ma\", \"https://www.onejob.ma/job/1221280\"], [\"36\", \"scientist\", \"Senior Data Scientist\", \"Casablanca\", \"Leyton\", \"5\", \"python, java, r, sql, big data frameworks, visualization tools, machine learning, clustering, classification\", \"2026-02-04\", \"OneJob.ma\", \"https://www.onejob.ma/job/1220359\"], [\"37\", \"scientist\", \"Data scientist angolphone H/F\", \"Rabat\", \"DXC\", \"5\", \"python, sql, scala, tensorflow, keras, pytorch, hadoop, spark, kafka\", \"2025-12-15\", \"OneJob.ma\", \"https://www.onejob.ma/job/1213747\"], [\"38\", \"analyst\", \"ing\u00e9nieur d'\u00c9tat / Data Analyst\", \"Rabat\", \"\", \"\", \"\", \"\", \"Indeed Morocco\", \"https://ma.indeed.com/q-data-analyst-morocco-emplois.html\"], [\"39\", \"analyst\", \"Data Analyst\", \"Not stated\", \"Yamed Capital\", \"\", \"\", \"\", \"Indeed Morocco\", \"https://ma.indeed.com/q-data-analyst-morocco-emplois.html\"], [\"40\", \"analyst\", \"Data Analyst\", \"Not stated\", \"Attijariwafa Bank\", \"\", \"\", \"\", \"Indeed Morocco\", \"https://ma.indeed.com/q-data-analyst-morocco-emplois.html\"], [\"41\", \"analyst\", \"Power BI Reporting & Data Analyst\", \"Casablanca\", \"Swissport\", \"\", \"\", \"\", \"Indeed Morocco\", \"https://ma.indeed.com/q-data-analyst-morocco-emplois.html\"], [\"42\", \"analyst\", \"Data Analyst (H/F)\", \"Marrakech\", \"ELYAMAJE\", \"\", \"\", \"\", \"Indeed Morocco\", \"https://ma.indeed.com/q-data-analyst-morocco-emplois.html\"], [\"43\", \"analyst\", \"Data Analyst (Scalian Morocco, Airbus BX project)\", \"Casablanca\", \"Scalian\", \"\", \"\", \"\", \"Indeed Morocco\", \"https://ma.indeed.com/q-data-analyst-morocco-emplois.html\"], [\"44\", \"analyst\", \"IT & Data Analyst INTERN\", \"Casablanca\", \"Smollan\", \"\", \"\", \"\", \"Indeed Morocco\", \"https://ma.indeed.com/q-data-analyst-morocco-emplois.html\"], [\"45\", \"analyst\", \"Data Analytics\", \"Casablanca\", \"Babel\", \"\", \"\", \"\", \"Indeed Morocco\", \"https://ma.indeed.com/q-data-analyst-morocco-emplois.html\"], [\"46\", \"analyst\", \"Data Analyst\", \"Rabat\", \"ALTEN\", \"\", \"\", \"\", \"Indeed Morocco\", \"https://ma.indeed.com/q-data-analyst-morocco-emplois.html\"], [\"47\", \"analyst\", \"Data Analyst\", \"Casablanca\", \"Sii\", \"\", \"\", \"\", \"Indeed Morocco\", \"https://ma.indeed.com/q-data-analyst-morocco-emplois.html\"], [\"48\", \"analyst\", \"BI Analyst Junior\", \"Tanger\", \"TRIGO\", \"\", \"\", \"\", \"Indeed Morocco\", \"https://ma.indeed.com/q-data-analyst-morocco-emplois.html\"], [\"49\", \"analyst\", \"Data Analyst (H/F)\", \"Not stated\", \"TALENT HUB\", \"\", \"\", \"\", \"Indeed Morocco\", \"https://ma.indeed.com/q-data-analyst-morocco-emplois.html\"], [\"50\", \"analyst\", \"Data Analyst (H/F)\", \"Rabat\", \"\", \"5\", \"\", \"\", \"Indeed Morocco\", \"https://ma.indeed.com/q-data-analyst-morocco-emplois.html\"], [\"51\", \"analyst\", \"Consultant Data Analyst\", \"Casablanca\", \"Admiral\", \"\", \"\", \"\", \"Indeed Morocco\", \"https://ma.indeed.com/q-data-analyst-morocco-emplois.html\"], [\"52\", \"analyst\", \"Data Analyst (F/H)\", \"Casablanca\", \"Sofrecom\", \"\", \"\", \"\", \"Indeed Morocco\", \"https://ma.indeed.com/q-data-analyst-morocco-emplois.html\"], [\"53\", \"analyst\", \"Junior Data Analyst - Product\", \"Casablanca\", \"Nuit\u00e9e\", \"\", \"\", \"\", \"Nuit\u00e9e (Greenhouse)\", \"https://job-boards.eu.greenhouse.io/nuitee/jobs/4971047101\"], [\"54\", \"analyst\", \"Data Analyst\", \"Casablanca\", \"CIH Bank\", \"5\", \"\", \"2026-10-07\", \"CIH Bank Careers\", \"https://recrutement.cihbank.ma/610_offre-emploi-data-strategist.html\"]],H=[\"id\",\"role_group\",\"title\",\"city\",\"employer\",\"exp_min_years\",\"skills\",\"posted_date\",\"source\",\"link\"];\nvar t=document.getElementById(\"dt\"),h=\"<tr><th>id<\/th><th>role_group<\/th><th>title<\/th><th>city<\/th><th>employer<\/th><th>exp_min_years<\/th><th>skills<\/th><th>posted_date<\/th><th>source<\/th><th>link<\/th><\/tr>\";\nfunction esc(x){return String(x).replace(/&/g,\"&amp;\").replace(/<\/g,\"&lt;\");}\nDT.forEach(function(r){h+=\"<tr>\"+r.slice(0,9).map(function(c){return \"<td>\"+esc(c)+\"<\/td>\";}).join(\"\")+'<td><a href=\"'+esc(r[9])+'\" target=\"_blank\" rel=\"noopener\">Open<\/a><\/td><\/tr>';});\nt.innerHTML=h;\nvar P=[[\"n1\",\"pgQ\"],[\"n2\",\"pgA\"],[\"n3\",\"pgT\"],[\"n4\",\"pgN\"],[\"n5\",\"pgD\"],[\"n6\",\"pgR\"]];\nfunction go(i){P.forEach(function(p,j){document.getElementById(p[1]).hidden=j!==i;document.getElementById(p[0]).setAttribute(\"aria-pressed\",j===i?\"true\":\"false\");});document.getElementById(\"tip\").hidden=true;}\nP.forEach(function(p,i){document.getElementById(p[0]).addEventListener(\"click\",function(){go(i);});});\nfunction applyHash(){var H=parseInt((location.hash||\"\").slice(1),10);var b=document.body;if(isNaN(H)){b.classList.remove(\"embed\",\"hh\");return;}b.classList.add(\"embed\");if(H===0){b.classList.remove(\"hh\");P.forEach(function(p){document.getElementById(p[1]).hidden=true;});}else{b.classList.add(\"hh\");go(H-1);}}\nwindow.addEventListener(\"hashchange\",applyHash);applyHash();\nvar NX=[\"Next step: Collect \u2192\",\"Next step: Organize \u2192\",\"Next step: Analyze \u2192\",\"Next step: Visualize \u2192\",\"Next step: Answer \u2192\"];\nNX.forEach(function(t,i){var b=document.createElement(\"button\");b.type=\"button\";b.className=\"navb nextb\";b.style.setProperty(\"--c\",\"var(--a)\");b.textContent=t;b.addEventListener(\"click\",function(){go(i+1);window.scrollTo(0,0);});document.getElementById(P[i][1]).appendChild(b);});\n\nfunction q(c){c=String(c);return /[\",\\n]/.test(c)?'\"'+c.replace(/\"/g,'\"\"')+'\"':c;}\ndocument.getElementById(\"cp\").addEventListener(\"click\",function(){\n  var csv=[H].concat(DT).map(function(r){return r.map(q).join(\",\");}).join(\"\\n\"),m=document.getElementById(\"cpm\");\n  function ok(){m.textContent=\"Copied. Paste it into Excel or a text file.\";}\n  function no(){var ta=document.createElement(\"textarea\");ta.value=csv;document.body.appendChild(ta);ta.select();var good=false;try{good=document.execCommand(\"copy\");}catch(e){}document.body.removeChild(ta);m.textContent=good?\"Copied. Paste it into Excel or a text file.\":\"Could not copy. Use Open the CSV file instead.\";}\n  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(csv).then(ok,no);}else{no();}\n});\n})();\n\n\n<\/script>\n<\/body><\/html>\n";var MOROCCO_URL=null;function rlSrc(n){ if(!MOROCCO_URL){ MOROCCO_URL=URL.createObjectURL(new Blob([MOROCCO_HTML],{type:'text/html'})); } return MOROCCO_URL+'#'+n; }
+var PR=[["First, send this, then paste the data", "I will paste a table of 54 job postings for data analysts and data scientists in Morocco, in CSV format. The columns are: id, role_group (analyst or scientist), title, city, employer, exp_min_years (minimum years of experience, blank if not stated), skills (the skills asked, separated by commas, blank if not stated), posted_date, source and link. Do not analyse anything yet. Reply \"ready\" when you have read the data. Here is the data:\n\n"], ["Question 1: Where are the jobs?", "How many postings are in each city? Show a table with the columns city, analyst, scientist and total, sorted from the most postings to the fewest."], ["Question 2: How much experience do they ask for?", "For each role, count the postings by minimum years of experience: 0, 1, 2, 3, 4, 5 and 6 or more. Ignore the rows where exp_min_years is blank. Then give the average for each role, with 1 decimal. Show a table."], ["Question 3: Which skills do they ask for?", "The skills column lists the skills of each posting, separated by commas. Ignore the rows where skills is blank. For each role, count how many postings name each skill. Show the top 5 skills for each role as a table."], ["Question 4: Who is hiring?", "Which employers have the most postings? Ignore the rows where employer is blank. Show the top 6 as a table, split by role."], ["Draw the charts", "Draw one bar chart for each of the 4 tables above. Give each chart a clear title and label the bars."], ["Last: What is the result and the decision?", "Write four plain sentences, one for each question, that give the result. Then write one decision for a student who wants a data job in Morocco."], ["Ask the AI: load the file", "I am a complete beginner. I use Power BI Desktop on Windows. I have installed it and saved the file jobs_for_class.csv. It has 54 job postings for data analysts and data scientists in Morocco. The columns are: id, role_group (analyst or scientist), title, city, employer, exp_min_years (minimum years of experience, blank if not stated), skills (the skills asked, separated by commas, blank if not stated), posted_date, source and link. Show me, click by click, how to load this file in Power BI. Use very simple English. Say exactly which button or menu to click, and what I should see on the screen. Give me only this step."], ["Ask the AI: analyze the data", "I am a complete beginner. I use Power BI Desktop on Windows. I have installed it and saved the file jobs_for_class.csv. It has 54 job postings for data analysts and data scientists in Morocco. The columns are: id, role_group (analyst or scientist), title, city, employer, exp_min_years (minimum years of experience, blank if not stated), skills (the skills asked, separated by commas, blank if not stated), posted_date, source and link. I have loaded the file in Power BI. Show me, click by click, how to count the postings per city and per employer. Do not make charts yet. Use very simple English. Say exactly which button or menu to click, and what I should see on the screen. Give me only this step."], ["Ask the AI: make the charts", "I am a complete beginner. I use Power BI Desktop on Windows. I have installed it and saved the file jobs_for_class.csv. It has 54 job postings for data analysts and data scientists in Morocco. The columns are: id, role_group (analyst or scientist), title, city, employer, exp_min_years (minimum years of experience, blank if not stated), skills (the skills asked, separated by commas, blank if not stated), posted_date, source and link. I have loaded the file and I know how to count. Show me, click by click, how to make a bar chart for each of these: postings per city, and postings per employer (top 6). Show me how to give each chart a title. Use very simple English. Say exactly which button or menu to click, and what I should see on the screen. Give me only this step."]];
+/* ---------- lessons ---------- */
+function exFull(ex){
+  return '<h3>'+ex.name+'</h3>'+
+    K('1. Question')+IND('"'+ex.q+'"','red')+
+    K('2. '+ex.ask[0])+IND(ex.ask[1])+
+    K('3. '+ex.write)+T(ex.cols,ex.rows)+
+    K('4. Look at the information')+UL(ex.look,true)+
+    K('5. Answer')+IND(ex.ans,'red');
+}
+
+
+/* ---------- real life example ---------- */
+function duo(x,y){return '<div class="duo"><div>'+x+'</div><div>'+y+'</div></div>';}
+function who(t){return '<p class="who2">'+t+'</p>';}
+var RL=[
+ {label:'Skills',
+  q:'Which skills do employers ask for?',
+  data:'We read 54 job postings in Morocco (17 October 2026): 36 for data analyst and 18 for data scientist. From each posting we wrote down the skills it asks for. 18 analyst postings and all 18 scientist postings list their skills.',
+  tA:[['Posting','Skills asked'],[['1','Python, SQL, Java, ...'],['2','Excel, data analysis'],['3','Power BI, data warehouse']]],
+  tS:[['Posting','Skills asked'],[['1','Python, Databricks, PySpark, ...'],['2','Python, machine learning, deep learning, ...'],['3','Dataiku, machine learning, data science, ...']]],
+  lookA:['SQL: 12 of 18 postings','Power BI: 11','Python: 7'],
+  lookS:['SQL: 16 of 18 postings','Python: 16','Machine learning: 14'],
+  cA:{note:'Postings naming each skill (out of 18)',labels:['SQL','Power BI','Python'],values:[12,11,7],max:16,tick:4,hi:0},
+  cS:{note:'Postings naming each skill (out of 18)',labels:['SQL','Python','Machine learning'],values:[16,16,14],max:16,tick:4,hi:0},
+  ans:'Both ask for SQL. Analysts also ask for Power BI. Scientists also ask for Python and machine learning.'},
+ {label:'Experience',
+  q:'How much experience do employers ask for?',
+  data:'From each posting we wrote down the minimum years of experience it asks for. Only 17 analyst postings and 17 scientist postings state the years, so we count only those.',
+  tA:[['Posting','Years asked'],[['1','4'],['2','0'],['3','3']]],
+  tS:[['Posting','Years asked'],[['1','1'],['2','3'],['3','1']]],
+  lookA:['17 postings state the years.','The average is 2.5 years.'],
+  lookS:['17 postings state the years.','The average is 3.4 years.'],
+  cA:{note:'Postings by years asked (6+ means 6 or more)',labels:['0','1','2','3','4','5','6+'],values:[3,3,3,3,1,4,0],max:6,tick:1,hi:2},
+  cS:{note:'Postings by years asked (6+ means 6 or more)',labels:['0','1','2','3','4','5','6+'],values:[0,2,3,6,1,4,1],max:6,tick:1,hi:3},
+  ans:'On average, analysts are asked for 2.5 years. Scientists are asked for 3.4.'}
+];
+function rlBody(e){
+  return '<h3>Question</h3>'+IND('"'+e.q+'"','red')+
+   '<h3>Collect the data</h3><p>'+e.data+'</p>'+
+   '<h3>Organize the data</h3><p class="sub">First rows of the table, one row for each posting.</p>'+
+   duo(who('Data analyst')+T(e.tA[0],e.tA[1]),who('Data scientist')+T(e.tS[0],e.tS[1]))+
+   '<h3>Analyze the data</h3>'+
+   duo(who('Data analyst')+UL(e.lookA),who('Data scientist')+UL(e.lookS))+
+   '<h3>Visualize the answer</h3><p class="sub">Same scale on both graphs, so you can compare.</p>'+
+   duo(who('Data analyst')+'<p class="sub" style="margin:0">'+e.cA.note+'</p>'+chart(e.cA.labels,e.cA.values,e.cA.max,e.cA.tick,e.cA.hi,150),
+       who('Data scientist')+'<p class="sub" style="margin:0">'+e.cS.note+'</p>'+chart(e.cS.labels,e.cS.values,e.cS.max,e.cS.tick,e.cS.hi,150))+
+   '<p class="red" style="margin-top:6px">Answer: '+e.ans+'</p>';
+}
+
+var LESSONS=[
+{id:'objective',title:'Objective',num:'◎',next:'What is data analysis ▶',render:function(){
+  return '<h2>Objective</h2>'+
+   '<p class="k">Introduction to Data Analysis</p>'+
+   '<p>Every day, businesses, hospitals, schools and governments make decisions. The best decisions are not guesses. They are based on data.</p>'+
+   '<p>Data analysis is the science of transforming information (text and numbers, which we call data) into statistics, graphs, charts and dashboards to answer business questions.</p>'+
+   '<p>This introductory class, '+hl('Data Analysis Literacy')+', gives you an overview of what you will learn in this program: how to turn data into information and visuals such as charts and dashboards. The next modules will teach you the tools to do it: Python, SQL, Power BI and more.</p>'+
+   '<p class="k">By the end of this class you will understand:</p>'+
+   '<ol style="margin:0 0 12px;padding-left:26px"><li><b>What</b> data analysis is.</li><li><b>Why</b> it matters: it replaces guessing with data.</li><li><b>How</b> it works, in 6 steps: define the question, collect, organize, analyze, visualize, and answer the question to make a decision.</li><li>How to use these steps to answer questions regarding Data Jobs In Morocco.</li><li>How an AI model can follow the same 6 steps. It can help you in the future, but you must understand the process first.</li></ol>'+
+   '';
+}},
+{id:'what',title:'What is data analysis?',num:'?',next:'Why ▶',render:function(){
+  return '<h2>What is data analysis?</h2>'+
+   '<p><b>Definition:</b> Data analysis is the science of transforming information (text and numbers, which we call data) into statistics, graphs, charts and dashboards to answer business questions.</p>'+
+   '<p>In simple words: we start with a '+red('question')+', we use '+hl('data')+', and we get an '+red('answer')+'.</p>'+
+   '<p class="k">Let\'s look at 3 examples:</p>';
+ },tab:function(ex){
+  return '<p>'+ex.setup+'</p>'+
+   UL(['<b>Question:</b> "'+ex.qq+'"','<b>Data:</b> '+ex.dline,'<b>Answer:</b> '+ex.al])+
+   '<p class="red">In each example, data analysis turned data into an answer. In the next pages, you will learn how, step by step.</p>';
+}},
+{id:'why',title:'Why do we need it?',num:'!',next:'How ▶',render:function(){
+  return '<h2>Why do we need data analysis?</h2>'+
+   '<p><b>Because guessing in business decisions (without using data) is subjective and most of the time wrong.</b> Here are simple examples:</p>'+
+   T(['Example','What can go wrong if we guess'],[
+     ['1. Females and males','We guess the class is balanced, but it has 6 females and 4 males.'],
+     ['2. Math test','We help the wrong student, and Sara stays behind.'],
+     ['3. Fruits','We order the wrong fruit and run out of apples.']],true)+
+   '<p>Data analysis helps people make decisions based on evidence, not guesses.</p>'+
+   '<p class="red">We collect information because we want to answer questions and solve problems.</p>';
+}},
+{id:'how',title:'How do we do it?',num:'→',next:'Define the question ▶',render:function(){
+  function stp(n,t,d){return K(n+'. '+t)+'<p class="sub ind" style="margin-bottom:0">'+d+'</p>';}
+  return '<h2>How do we do it?</h2>'+
+   '<p>It always starts with a '+red('question')+' and finishes with an '+red('answer')+'. We follow 6 steps. Click a step in the menu to open it.</p>'+
+   stp(1,'Define the question','Choose one clear question to answer.')+
+   stp(2,'Collect information (data)','Ask people or look at what happened. Write down each answer.')+
+   stp(3,'Organize the data','Organize the data in a table.')+
+   stp(4,'Analyze the data','Look at the facts to find the answer.')+
+   stp(5,'Visualize the answer','Visualize the data analysis result using graphs, charts and interactive dashboards.')+
+   stp(6,'Answer the question to make a decision','Use the answer to choose what to do.');
+}},
+{id:'define',title:'Step 1: Define the question',num:'1',step:true,next:'Collect information ▶',render:function(){
+  return '<h2>Step 1: Define the question</h2>';
+ },tab:function(e){
+  return K('1. Define the question')+IND('"'+e.qq+'"','red');
+}},
+{id:'collect',title:'Step 2: Collect information (data)',num:'2',step:true,next:'Organize the data ▶',render:function(){
+  return '<h2>Step 2: Collect information (data)</h2>';
+ },tab:function(e){
+  var pairs=e.rows.slice(0,4).map(function(r){return r[0]+' = '+r[1];}).join(', ')+', ...';
+  return K('2. Collect information (data)')+IND(e.ask[1])+IND('Write down each answer: '+pairs);
+}},
+{id:'organize',title:'Step 3: Organize the data',num:'3',step:true,next:'Analyze the data ▶',render:function(){
+  return '<h2>Step 3: Organize the data</h2><p class="sub">Organize the data in a table. A table of data is called a '+hl('Dataset')+'</p>';
+ },tab:function(e){
+  return K('3. Organize the data')+T(e.cols,e.rows)+
+   '<p>'+e.rows.length+' rows, so the '+hl('Sample size')+' is '+e.rows.length+'. Columns: '+e.cols.map(function(c,i){return c+' ('+e.types[i]+')';}).join(', ')+'.</p>'+
+      UL([hl('Row')+' '+'<svg class="arr" viewBox="0 0 20 20" width="20" height="20" aria-label="right"><path d="M3 10 H16 M11 5 L16 10 L11 15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'+' one student, customer or thing. Also called an '+hl('Observation'),
+       hl('Column')+' '+'<svg class="arr" viewBox="0 0 20 20" width="20" height="20" aria-label="down"><path d="M10 3 V16 M5 11 L10 16 L15 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'+' one kind of fact. Also called a '+hl('Variable'),
+       hl('Cell')+': one value, like "Female"',
+       hl('Data types')+': text (Gender), number (Price), date (17 October 2026)']);
+}},
+{id:'analyze',title:'Step 4: Analyze the data',num:'4',step:true,next:'Visualize the answer ▶',render:function(){
+  return '<h2>Step 4: Analyze the data</h2><p class="sub">Look at the facts to find the answer.</p>';
+ },tab:function(e){
+  return K('4. Analyze the data')+UL(e.look,true);
+}},
+{id:'visualize',title:'Step 5: Visualize the answer',num:'5',step:true,next:'Answer the question to make a decision ▶',render:function(){
+  return '<h2>Step 5: Visualize the answer</h2><p class="sub">Visualize the data analysis result using graphs, charts and interactive dashboards.</p>';
+ },tab:function(e){
+  var c=e.chart;
+  return K('5. Visualize the answer')+chart(c.labels,c.values,c.max,c.tick,c.hi,150);
+}},
+{id:'decide',title:'Step 6: Answer the question to make a decision',num:'6',step:true,next:'Example: Data Jobs In Morocco ▶',render:function(){
+  return '<h2>Step 6: Answer the question to make a decision</h2><p class="sub">Use the answer to choose what to do.</p>';
+ },tab:function(e){
+  return K('6. Answer the question to make a decision')+IND('Answer: '+e.ans,'red')+IND('Decision: '+e.decision);
+}},
+{id:'reallife',title:'Example: Data Jobs In Morocco',num:'★',iframe:true,next:'Define the question ▶',render:function(){return '<iframe src="'+rlSrc(0)+'" title="Real life example: data jobs in Morocco"></iframe>';}},
+{id:'m1',title:'Step 1: Define the question',num:'1',step:true,iframe:true,next:'Collect information (data) ▶',render:function(){return '<iframe src="'+rlSrc(1)+'" title="Morocco example: Step 1: Define the question"></iframe>';}},
+{id:'m2',title:'Step 2: Collect information (data)',num:'2',step:true,iframe:true,next:'Organize the data ▶',render:function(){return '<iframe src="'+rlSrc(2)+'" title="Morocco example: Step 2: Collect information (data)"></iframe>';}},
+{id:'m3',title:'Step 3: Organize the data',num:'3',step:true,iframe:true,next:'Analyze the data ▶',render:function(){return '<iframe src="'+rlSrc(3)+'" title="Morocco example: Step 3: Organize the data"></iframe>';}},
+{id:'m4',title:'Step 4: Analyze the data',num:'4',step:true,iframe:true,next:'Visualize the answer ▶',render:function(){return '<iframe src="'+rlSrc(4)+'" title="Morocco example: Step 4: Analyze the data"></iframe>';}},
+{id:'m5',title:'Step 5: Visualize the answer',num:'5',step:true,iframe:true,next:'Answer the question to make a decision ▶',render:function(){return '<iframe src="'+rlSrc(5)+'" title="Morocco example: Step 5: Visualize the answer"></iframe>';}},
+{id:'m6',title:'Step 6: Answer the question to make a decision',num:'6',step:true,iframe:true,next:'Practice 1 ▶',render:function(){return '<iframe src="'+rlSrc(6)+'" title="Morocco example: Step 6: Answer the question to make a decision"></iframe>';}},
+{id:'exercise',title:'Practice 1: Café',num:'',next:'Practice 2 ▶',exercise:true,render:function(){
+  var h='<h2>Practice 1</h2><p>Now it is your turn. A small café sold these drinks today.</p>'+
+   '<p class="q">'+red('Question: Which drink should the café order more of?')+'</p>'+
+   T(['Drink','Cups sold'],[['Coffee','20'],['Tea','12'],['Juice','8'],['Water','5']],true);
+  QS.forEach(function(q,i){
+    h+='<p class="k">'+(i+1)+'. '+q.t+'</p><div class="opts" data-q="'+i+'">';
+    q.o.forEach(function(o,j){ h+='<button type="button" class="opt" data-q="'+i+'" data-o="'+j+'">'+o+'</button>'; });
+    h+='</div><p class="fb" id="fb'+i+'" role="status"></p>';
+  });
+  h+='<p id="exsum" class="k"></p>';
+  return h;
+}},
+{id:'replicate',title:'Practice 2: Morocco example with an AI assistant',num:'✦',next:'Define the question ▶',render:function(){
+  return '<h2>Practice 2</h2><p class="sub">You will do the Morocco example again by yourself, with an AI assistant. An LLM is a chat AI like ChatGPT, Claude or DeepSeek.</p>'+
+   K('What you will do')+UL(['Give the AI the data and the 4 questions.','The AI does the counting and draws the charts.','You check the answers and make the decision.'])+
+   K('Before you start')+UL(['Open Google and search for ChatGPT, Claude or DeepSeek. Open the website of the one you choose.','Click Sign up. Use your email or your Google account.'])+
+   '<div class="note"><b>This is your first time, so it is normal to get stuck.</b> Write down what is difficult and any question you have. Bring your notes to class.</div>'+
+   '<p>Now follow the 6 steps in the menu.</p>';
+}},
+{id:'p1',title:'Step 1: Define the question',num:'1',step:true,next:'Collect information (data) ▶',render:function(){
+  return '<h2>Step 1: Define the question</h2><p>We will answer these 4 questions about data jobs in Morocco:</p>'+
+   UL(['Where are the jobs?','How much experience do they ask for?','Which skills do they ask for?','Who is hiring?']);
+}},
+{id:'p2',title:'Step 2: Collect information (data)',num:'2',step:true,next:'Organize the data ▶',render:function(){
+  return '<h2>Step 2: Collect information (data)</h2><p>The data is the 54 job postings we collected in the Morocco example.</p><p>Click <b>Copy the data</b>.</p>'+acts('data','Copy the data',true);
+}},
+{id:'p3',title:'Step 3: Organize the data',num:'3',step:true,next:'Analyze the data ▶',render:function(){
+  return '<h2>Step 3: Organize the data</h2><p>Give the data to the AI. The AI puts it in a table.</p>'+
+   UL(['Click <b>Copy the first prompt</b>.','Paste it in the AI chat box. On a computer press Ctrl+V (on a Mac, Cmd+V). On a phone, press and hold in the box and choose Paste.','Click <b>Copy the data</b>. Paste it right after the prompt and send.','The AI should answer "ready".'])+
+   '<div class="acts"><button type="button" class="cbtn" data-k="0">Copy the first prompt</button><button type="button" class="cbtn prim" data-k="data">Copy the data</button><span class="cmsg" aria-live="polite"></span></div>';
+}},
+{id:'p4',title:'Step 4: Analyze the data',num:'4',step:true,next:'Visualize the answer ▶',render:function(){
+  return '<h2>Step 4: Analyze the data</h2><p>Send the 4 questions one at a time. Wait for the answer before you send the next one.</p>'+pcard(1)+pcard(2)+pcard(3)+pcard(4);
+}},
+{id:'p5',title:'Step 5: Visualize the answer',num:'5',step:true,next:'Answer the question to make a decision ▶',render:function(){
+  return '<h2>Step 5: Visualize the answer</h2><p>Ask the AI to draw the charts.</p>'+pcard(5);
+}},
+{id:'p6',title:'Step 6: Answer the question to make a decision',num:'6',step:true,next:'Practice 3 ▶',render:function(){
+  return '<h2>Step 6: Answer the question to make a decision</h2><p>Ask the AI for the results and a decision.</p>'+pcard(6)+
+   K('Check your answers')+T(['Question','You should find'],[
+   ['1. Where','Casablanca 31 (20 analyst, 11 scientist), Rabat 13, Fès 4'],
+   ['2. Experience','Average 2.5 years for analysts and 3.4 for scientists, counting only the 17 postings per role that state years'],
+   ['3. Skills','Analysts: SQL 12, Power BI 11, Python 7 (out of 18 postings). Scientists: SQL 16, Python 16, machine learning 14 (out of 18)'],
+   ['4. Who hires','ALTEN 7, La Centrale Automobile 5, then Sofrecom 3 and Cnexia 3']],true)+
+   '<p class="sub">AI assistants sometimes miscount, so a number can be off by one or two. If your answer is different, ask: "List the rows you counted." Then check them yourself.</p>';
+}},
+{id:'powerbi',title:'Practice 3: Morocco example in Power BI',num:'✦',next:'Install Power BI ▶',render:function(){
+  return '<h2>Practice 3</h2><p class="sub">You will do the Morocco example again in Power BI, a free Microsoft program for charts.</p>'+
+   K('What you will do')+UL(['Install Power BI (only once).','Do the same 6 steps, with buttons instead of typing.','Your AI assistant gives you the clicks.'])+
+   '<div class="note"><b>Windows only.</b> Power BI Desktop does not work on a Mac.</div>'+
+   '<div class="note"><b>This is your first time with Power BI, so it is normal to feel lost.</b> Write down what is difficult and any question you have. Bring your notes to class.</div>'+
+   '<p>Open <b>Install Power BI</b> in the menu, then follow the 6 steps.</p>';
+}},
+{id:'pbinstall',title:'Install Power BI',num:'',step:true,next:'Define the question ▶',render:function(){
+  return '<h2>Install Power BI</h2><p class="sub">This takes 5 to 10 minutes. You need internet and Windows 10 or 11.</p>'+
+   '<ol><li>Click the <b>Start</b> button (Windows icon, bottom left). Type <b>Microsoft Store</b> and click it.</li><li>Click the search box. Type <b>Power BI Desktop</b> and press Enter.</li><li>Click <b>Power BI Desktop</b> (publisher: Microsoft Corporation). Click <b>Install</b> (or <b>Get</b>) and wait.</li><li>When the button says <b>Open</b>, click it. If it asks you to sign in, close that window. You do not need to sign in.</li><li>You should see a white page and two lists on the right: <b>Data</b> (your columns) and <b>Visualizations</b> (the chart types).</li></ol>'+
+   K('If something goes wrong')+UL(['The Store asks you to sign in: use your Microsoft or school account.','The Store is blocked: tell your teacher.'])+'<p><b>Something does not work?</b> Go to your AI chat tab and write what happened. Example: <b>I clicked Install and nothing happens.</b></p>';
+}},
+{id:'q1',title:'Step 1: Define the question',num:'1',step:true,next:'Collect information (data) ▶',render:function(){
+  return '<h2>Step 1: Define the question</h2><p>We will answer these 2 questions about data jobs in Morocco:</p>'+
+   UL(['Where are the jobs?','Who is hiring?']);
+}},
+{id:'q2',title:'Step 2: Collect information (data)',num:'2',step:true,next:'Organize the data ▶',render:function(){
+  return '<h2>Step 2: Collect information (data)</h2><p>The data is the 54 job postings from the Morocco example.</p>'+
+   UL(['Click <b>Download the data file</b>. When it asks where to save, choose <b>Desktop</b>.','Check you see the file <b>jobs_for_class.csv</b> on your Desktop.'])+
+   '<div class="acts"><button type="button" class="cbtn prim" id="dlcsv">Download the data file</button><span class="cmsg" aria-live="polite"></span></div>'+'<p><b>Not on your Desktop?</b> Go to your AI chat tab and write: <b>I downloaded a file called jobs_for_class.csv. How do I find it on Windows?</b></p>';
+}},
+{id:'q3',title:'Step 3: Organize the data',num:'3',step:true,next:'Analyze the data ▶',render:function(){
+  return '<h2>Step 3: Organize the data</h2><p>Load the file in Power BI. Power BI puts it in a table.</p>'+
+   UL(['Open Power BI Desktop. On the <b>Home</b> tab click <b>Get data</b>, then <b>Text/CSV</b>.','Choose <b>jobs_for_class.csv</b> from your Desktop. Click <b>Open</b>, then <b>Load</b>.','Check: the <b>Data</b> list shows the columns. Click the <b>table icon</b> on the left to see the 54 rows.'])+
+   aiHelp(7);
+}},
+{id:'q4',title:'Step 4: Analyze the data',num:'4',step:true,next:'Visualize the answer ▶',render:function(){
+  return '<h2>Step 4: Analyze the data</h2><p>Power BI counts for you.</p>'+
+   UL(['Count the postings per <b>city</b>.','Count the postings per <b>employer</b>.','Check: Casablanca 31, Rabat 13. ALTEN 7.'])+
+   aiHelp(8);
+}},
+{id:'q5',title:'Step 5: Visualize the answer',num:'5',step:true,next:'Answer the question to make a decision ▶',render:function(){
+  return '<h2>Step 5: Visualize the answer</h2><p>Draw the answers as charts.</p>'+
+   UL(['In the <b>Visualizations</b> list, click the <b>bar chart</b> icon.','Make one chart for each question: postings per city, and postings per employer.','Give each chart a title.'])+
+   aiHelp(9);
+}},
+{id:'q6',title:'Step 6: Answer the question to make a decision',num:'6',step:true,next:'Done ▶',render:function(){
+  return '<h2>Step 6: Answer the question to make a decision</h2><p>Write your answers. Then compare them with our findings from the Morocco example:</p>'+
+   '<ol><li><b>Where are the jobs?</b> Most are in Casablanca: 31 of the 54 postings. Rabat is second with 13.</li><li><b>Who is hiring?</b> ALTEN has the most postings: 7. La Centrale Automobile is next with 5.</li></ol>'+
+   '<p>Are your numbers the same? If not, check your chart.</p>';
+}},
+{id:'done',title:'Done',num:'',last:true,render:function(){
+  var h='<h2>Done</h2><p>Your lessons:</p><div class="pills">';
+  LESSONS.forEach(function(l){ if(l.id==='done') return; h+='<div class="pill'+(state.done[l.id]?' done':'')+'"><span>'+(l.pill||l.title)+'</span><span>'+(state.done[l.id]?'✓':'')+'</span></div>'; });
+  var all=LESSONS.filter(function(l){return l.id!=='done';}).every(function(l){return state.done[l.id];});
+  h+='</div><div class="alldone'+(all?' show':'')+'" role="status">All done! You know how to do data analysis: define the question, collect information, organize the data, analyze the data, visualize the answer, and make a decision. 🎉</div>';
+  if(!all) h+='<p class="sub">Finish every lesson to tick them all.</p>';
+  return h;
+}}
+];
+
+function aiHelp(k){return K('Ask the AI to show you the clicks')+'<ol><li>Click <b>Copy the prompt</b>. A prompt is a message for the AI. Nothing appears on the screen, it is only copied.</li><li>Go to your AI chat tab (ChatGPT, Claude or DeepSeek). Click in the box where you type.</li><li>Press <b>Ctrl</b> and <b>V</b> together. The message appears. Press <b>Enter</b> to send it.</li><li>The AI answers with steps. Do them in Power BI, one by one.</li><li>You do not understand? Write <b>Explain more simply</b> in the chat.</li></ol>'+acts(k,'Copy the prompt',true);}
+function acts(k,label,prim){return '<div class="acts"><button type="button" class="cbtn'+(prim?' prim':'')+'" data-k="'+k+'">'+label+'</button><span class="cmsg" aria-live="polite"></span></div>';}
+function pcard(i){var p=PR[i];return '<div class="pcard"><p class="pt">'+p[0]+'</p><div class="pbox">'+p[1]+'</div>'+acts(i,'Copy')+'</div>';}
+var QS=[
+ {t:'Which drink sold the most?',o:['Coffee','Tea','Juice','Water'],a:0,ok:'Right. Coffee sold 20 cups, the most.',no:'Not quite. Look for the biggest number in the table.'},
+ {t:'Which drink sold the least?',o:['Coffee','Tea','Juice','Water'],a:3,ok:'Right. Water sold 5 cups, the least.',no:'Not quite. Look for the smallest number in the table.'},
+ {t:'What could the café owner decide?',o:['Order more coffee','Stop selling coffee','Ignore the numbers'],a:0,ok:'Right. Coffee sells the most, so order more.',no:'Not quite. Use the answer to choose what to do.'},
+ {t:'Why do we draw a graph?',o:['To make the numbers easier to see','To change the numbers','To hide the answer'],a:0,ok:'Right. A taller bar is easy to see.',no:'Not quite. A graph is a picture of the numbers.'}
+];
+
+var state={cur:0,done:{},ex:{},tab:0,open:{C:false,M:false,P:false,Q:false}};
+var GROUP=['how','define','collect','organize','analyze','visualize','decide'];
+function grpOpen(){return true;}
+function grpOf(id){if(/^q\d$/.test(id)||id==='powerbi'||id==='pbinstall')return 'Q';return /^m\d$/.test(id)?'M':(/^p\d$/.test(id)?'P':(id==='reallife'?'M':(id==='replicate'?'P':(id==='how'?'C':(/^(define|collect|organize|analyze|visualize|decide|c1)$/.test(id)?'C':'')))));}
+function hideItem(l){if(!isStepL(l)&&l.id!=='pbinstall')return false;if(!state.open[grpOf(l.id)])return true;var ri=0,pi=0;for(var k=0;k<LESSONS.length;k++){if(LESSONS[k].id==='reallife')ri=k;if(LESSONS[k].id==='replicate')pi=k;}var bi=0,di=0;for(var k2=0;k2<LESSONS.length;k2++){if(LESSONS[k2].id==='powerbi')bi=k2;if(LESSONS[k2].id==='done')di=k2;}var ei=0;for(var k3=0;k3<LESSONS.length;k3++){if(LESSONS[k3].id==='exercise')ei=k3;}var vis=state.cur>=di?'X':state.cur>=bi?'Q':state.cur>=pi?'P':(state.cur>=ei?'X':(state.cur>=ri?'M':'C'));var g=grpOf(l.id);return g!==vis;}
+function sideLabel(t){var m=/^Step (\d+):\s*(.*)$/.exec(t); return m?'<span class="fn">'+m[1]+'</span><span class="lb">'+m[2]+'</span>':'<span class="lb">'+t+'</span>';}
+function isStepL(l){return !!l&&l.step&&/^Step \d/.test(l.title);}
+function tgl(l){var g={how:'c1',reallife:'m1',replicate:'p1',powerbi:'q1'}[l.id]; if(!g) return ''; var open=!hideItem({id:g,step:true,title:'Step 1: x'}); return '<span class="tg" aria-hidden="true">'+(open?'−':'+')+'</span>';}
+function sideItem(l,i,on,d){
+  if(hideItem(l)) return '';
+  var arrow=(isStepL(l)&&isStepL(LESSONS[i-1]))?'<div class="sar" aria-hidden="true"><svg viewBox="0 0 20 18" width="14" height="12"><path d="M10 1 V14 M4 9 L10 15 L16 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>':'';
+  var isP=(l.id==='exercise'||l.id==='replicate'||l.id==='powerbi'||l.id==='pbinstall'||/^[pq]\d$/.test(l.id));
+  var lab=l.id==='exercise'?'<div class="slab">Practice</div>':'';
+  return lab+arrow+'<button type="button" class="si'+(isP?' pr':'')+(l.step?' step':'')+(isStepL(l)?' box':'')+(on?' on':'')+(d&&!on?' dnx':'')+'" data-i="'+i+'"'+(on?' aria-current="page"':'')+'>'+sideLabel(l.title)+tgl(l)+(d?'<span class="ck">✓</span>':'')+'</button>';
+}
+function render(){
+  var L=LESSONS[state.cur];
+  $('scroll').className='scroll'+(L.iframe?' full':'');
+  $('scroll').innerHTML=L.render()+(L.tab?'<div class="tabs" role="tablist"></div><div id="tabbody"></div>':'');
+  if(L.tab) paintTab(L);
+  if(!L.iframe){var h2=$('scroll').querySelector('h2'); if(h2) h2.textContent=L.title;}
+  $('scroll').scrollTop=0;
+  var side='', dots='';
+  LESSONS.forEach(function(l,i){
+    var on=i===state.cur, d=!!state.done[l.id];
+    var num=l.last?'✓':(l.exercise?'✎':(l.step?l.num:l.num));
+    side+=sideItem(l,i,on,d);
+    dots+='<button type="button" class="'+(on?'on':'')+(d?' dn':'')+'" data-i="'+i+'" aria-label="'+l.title+'"'+(on?' aria-current="step"':'')+'>'+(i+1)+'</button>';
+  });
+  $('side').innerHTML=side; $('dots').innerHTML=dots;
+  $('where').textContent='Lesson '+(state.cur+1)+' of '+LESSONS.length+': '+L.title;
+  $('back').disabled=state.cur===0;
+  var nx=$('next'); nx.style.display=L.last?'none':''; nx.textContent=L.next||'Next ▶';
+  if(L.exercise) wireExercise();
+}
+function paintTab(L){
+  var T_=L.tabs||EX, t='';
+  T_.forEach(function(e,i){ t+='<button type="button" role="tab" aria-selected="'+(i===state.tab)+'" class="tab'+(L.tabs?'':' ex')+(i===state.tab?' on':'')+'" data-t="'+i+'">'+(L.tabs?e.label:'<span class="tw">Example </span>'+(i+1))+'</button>'; });
+  document.querySelector('.tabs').innerHTML=t;
+  var _=0;
+  $('tabbody').innerHTML=(L.tabs||L.id==='what'?'':'<p class="sub" style="margin-top:4px"><b style="color:var(--accent)">Example '+(state.tab+1)+':</b> '+EX[state.tab].setup+'</p>')+L.tab(T_[state.tab]);
+  fitCharts();
+}
+function fitCharts(){
+  var cs=document.querySelectorAll('#tabbody .chart');
+  for(var i=0;i<cs.length;i++){var c=cs[i];c.style.zoom='';var k=c.clientWidth/c.scrollWidth;if(k<1)c.style.zoom=Math.max(.4,k-.05);}
+}
+function wireExercise(){
+  var els=document.querySelectorAll('.opt');
+  for(var i=0;i<els.length;i++){
+    els[i].addEventListener('click',function(){
+      var qi=+this.getAttribute('data-q'), oi=+this.getAttribute('data-o'), q=QS[qi];
+      var all=document.querySelectorAll('.opt[data-q="'+qi+'"]');
+      for(var k=0;k<all.length;k++){ all[k].classList.remove('right','wrong'); }
+      var fb=$('fb'+qi);
+      if(oi===q.a){ this.classList.add('right'); fb.className='fb good'; fb.textContent=q.ok; state.ex[qi]=true; }
+      else { this.classList.add('wrong'); fb.className='fb bad'; fb.textContent=q.no; }
+      var n=Object.keys(state.ex).length;
+      $('exsum').textContent=n+' of '+QS.length+' correct'+(n===QS.length?'. Well done!':'');
+      if(n===QS.length){ state.done.exercise=true; paintNav(); }
+    });
+  }
+  // restore earlier results when returning to the exercise
+  Object.keys(state.ex).forEach(function(qi){
+    var q=QS[qi], b=document.querySelector('.opt[data-q="'+qi+'"][data-o="'+q.a+'"]');
+    if(b){ b.classList.add('right'); var fb=$('fb'+qi); fb.className='fb good'; fb.textContent=q.ok; }
+  });
+  var n=Object.keys(state.ex).length;
+  if(n) $('exsum').textContent=n+' of '+QS.length+' correct'+(n===QS.length?'. Well done!':'');
+}
+function paintNav(){
+  var side='', dots='';
+  LESSONS.forEach(function(l,i){
+    var on=i===state.cur, d=!!state.done[l.id];
+    var num=l.last?'✓':(l.exercise?'✎':l.num);
+    side+=sideItem(l,i,on,d);
+    dots+='<button type="button" class="'+(on?'on':'')+(d?' dn':'')+'" data-i="'+i+'" aria-label="'+l.title+'"'+(on?' aria-current="step"':'')+'>'+(i+1)+'</button>';
+  });
+  $('side').innerHTML=side; $('dots').innerHTML=dots;
+}
+function go(i){ if(i<0||i>=LESSONS.length) return; if(i!==state.cur){ state.tab=0; } var g0=grpOf(LESSONS[i].id); if(g0) state.open[g0]=true; state.cur=i; render(); }
+$('next').addEventListener('click',function(){
+  var L=LESSONS[state.cur];
+  if(!L.exercise) state.done[L.id]=true;
+  go(state.cur+1);
+});
+$('back').addEventListener('click',function(){ go(state.cur-1); });
+function copyTxt(t,msg){
+  function done(g){msg.textContent=g?'Copied':'Could not copy. Select the text and copy it.';}
+  function old(){var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();var g=false;try{g=document.execCommand('copy');}catch(e){}document.body.removeChild(ta);done(g);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){done(true);},old);}else{old();}
+}
+document.addEventListener('click',function(e){
+  if(e.target.id==='dlcsv'){ var m=e.target.parentNode.querySelector('.cmsg'); function plain(){ try{ var bl=new Blob([CSV],{type:'text/csv'}), a=document.createElement('a'); a.href=URL.createObjectURL(bl); a.download='jobs_for_class.csv'; document.body.appendChild(a); a.click(); a.remove(); m.textContent='Saved.'; }catch(x){ m.textContent='Download not available. Ask your teacher for the file.'; } } if(window.claude&&window.claude.use){ window.claude.use('downloads').then(function(d){ if(!d){plain();return;} return d.save({filename:'jobs_for_class.csv',data:CSV}).then(function(){m.textContent='Saved.';}).catch(function(){m.textContent='Not saved.';}); }); } else plain(); return; }
+  var cb=e.target.closest('.cbtn'); if(cb){ var k=cb.getAttribute('data-k'), msg=cb.parentNode.querySelector('.cmsg'); copyTxt(k==='data'?CSV:PR[+k][1],msg); return; }
+  var fg=e.target.closest('[data-go]'); if(fg){ var gi=LESSONS.findIndex(function(l){return l.id===fg.getAttribute('data-go');}); if(gi>=0){ state.done[LESSONS[state.cur].id]=true; go(gi); } return; }
+  var tb=e.target.closest('.tab'); if(tb){ state.tab=+tb.getAttribute('data-t'); paintTab(LESSONS[state.cur]); return; }
+  var b=e.target.closest('[data-i]'); if(b && (b.classList.contains('si')||b.parentNode.id==='dots')){ var bi2=+b.getAttribute('data-i'), hid=LESSONS[bi2].id; if(bi2===state.cur && b.classList.contains('si') && (hid==='how'||hid==='reallife'||hid==='replicate'||hid==='powerbi')){ var g1=grpOf(hid); state.open[g1]=!state.open[g1]; render(); } else go(bi2); }
+});
+render();
+})();
+</script>
+</body>
+</html>
