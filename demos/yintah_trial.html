@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <title>Yintah Trial</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -80,7 +81,23 @@ dt{color:var(--muted)} dd{margin:0;overflow-wrap:anywhere}
 .ir{cursor:pointer;border-radius:6px}.ir:hover,.ir.act{background:var(--grid)}.ir.act{outline:1.5px solid var(--accent)}
 .ib{position:relative}.ib::after{content:"";position:absolute;left:var(--avg);top:-2px;bottom:-2px;width:2px;background:#111;opacity:.75}
 .sub2{font:400 11px var(--sans);letter-spacing:0;text-transform:none;color:var(--muted)}
-.vk{display:flex}.vk input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}.ir{padding:3px 6px}.ih{display:grid;grid-template-columns:18px 128px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:12.5px}.ih span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ih b{text-align:right}.ir .is{display:none;margin-top:2px}.ir.act .is{display:block}
+.vk{display:flex}.vk input{width:14px;height:14px;margin:0;accent-color:var(--accent);cursor:pointer}.ir{padding:2px 6px}.ih{display:grid;grid-template-columns:18px 128px minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:12.5px}.ih span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ih b{text-align:right}.ir .is{display:none;margin-top:2px}.ir.act .is{display:block}
+#info .ih3{display:grid;grid-template-columns:18px minmax(0,1fr) 54px;gap:6px;align-items:center;font-size:12px}
+#info .ih3 .vn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#info .ih3 b{text-align:right;font-weight:600}
+#info .bb2{display:flex;height:13px;margin:2px 0 2px 24px;background:color-mix(in srgb,var(--d-und) 45%,transparent);border-radius:3px;overflow:hidden;cursor:default}
+#info .bb2 i{display:block;height:100%}
+#info .bb2:hover i{opacity:.5}
+#info .bb2 i:hover{opacity:1}
+#info .ar{padding:2px 6px 6px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+#info .ar .vn{font-weight:600}
+#info .ch{grid-template-columns:18px minmax(0,1fr) 54px}
+#info .ch span:last-child{text-align:right}
+#tip{position:fixed;display:none;pointer-events:none;z-index:99;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:12px;line-height:1.55;color:var(--fg);white-space:nowrap}
+#tip .th{font-weight:600;margin-bottom:2px}
+#tip .hot{font-weight:600}
+#tip i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+#tip span{color:var(--muted)}.dkey{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:10.5px;color:var(--muted);padding:2px 6px 4px}.dkey i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}.dkey .refl{width:2px;height:11px;background:#111;border-radius:0;margin-right:5px;vertical-align:-2px}.ch{display:grid;grid-template-columns:18px 128px minmax(0,1fr) 54px;gap:8px;font:600 10px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:0 6px 2px}.ch span:last-child{text-align:right}.isum{font-weight:600;margin:2px 0 3px}.ibk{display:grid;grid-template-columns:12px 1fr auto 46px;gap:6px;align-items:center;padding:1px 0;font-variant-numeric:tabular-nums}.ibk i{width:10px;height:10px;border-radius:2px;display:block}.ibk span:nth-child(3),.ibk span:nth-child(4){text-align:right}
 .ib{display:flex;height:10px;border-radius:4px;background:color-mix(in srgb,var(--d-und) 45%,transparent);overflow:hidden;margin:0}.ib i{display:block;height:100%}
 .is{font-size:11.5px;color:var(--muted)}.impn{font-size:11.5px;color:var(--muted);margin:6px 6px 0}
 .leg input[type=checkbox],.lay input[type=checkbox]{width:16px;height:16px;accent-color:var(--accent);margin:0}
@@ -290,7 +307,7 @@ let selected=D.reduce((a,b)=>b.ha>a.ha?b:a);
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 function panel(){
   if(mode==="C"){
-    info.innerHTML='<div class="lvl"><span class="lvtag">House territory level</span><p id="sname">Ut\'akhgit</p></div><dl><dt>House</dt><dd>Tsekalkalyex</dd><dt>Clan</dt><dd>Laksilyu (Small Frog)</dd><dt>Land</dt><dd class="mono">'+f1(LAND)+' km²</dd></dl><p class="sech">Value impact <span class="sub2">bar = whole value; colour = disturbance type; black line = Ut\'akhgit average. Click a row to see it on the map.</span></p><div id="imp"></div><details class="fold"><summary>Value layers <span class="sub2">tick to show on the map</span></summary><ul class="leg dl" id="leg"></ul></details><details class="fold"><summary>Land condition <span class="sub2">tick to draw under the values</span></summary><ul class="leg dl" id="lc"></ul></details><p class="impn">Ut\'akhgit overall: '+f1(100*(LAND-OV._und)/LAND)+'% disturbed (black line). Values come from a 2005 model: likely upper limits.</p>';
+    info.innerHTML='<div class="lvl"><span class="lvtag">House territory level</span><p id="sname">Ut\'akhgit</p></div><dl><dt>House</dt><dd>Tsekalkalyex</dd><dt>Clan</dt><dd>Laksilyu (Small Frog)</dd><dt>Land</dt><dd class="mono">'+f1(LAND)+' km²</dd></dl><p class="sech">Value impact <span class="sub2">click a row for km² and % by type</span></p><div class="dkey">'+TYPES.filter(y=>y!=="Undisturbed").map(y=>'<span><i style="background:var(--d-'+TVAR[y]+')"></i>'+y+'</span>').join("")+'<span><i style="background:color-mix(in srgb,var(--d-und) 45%,transparent);box-shadow:inset 0 0 0 1px var(--line)"></i>Undisturbed</span></div><div class="ch" title="% disturbed = share of the value\'s area that lies on disturbed land"><span></span><span>Value layer (whole bar = 100% of its area)</span><span>% disturbed</span></div><div id="imp"></div><details class="fold"><summary>Value layers <span class="sub2">tick to show on the map</span></summary><ul class="leg dl" id="leg"></ul></details><details class="fold"><summary>Land use composition <span class="sub2">tick to draw under the values</span></summary><ul class="leg dl" id="lc"></ul></details><p class="impn">Top row = all land of the territory, for comparison ('+f1(100*(LAND-OV._und)/LAND)+'% = disturbed land ÷ total land of Ut\'akhgit). It is not an average of the values. Values are modelled, so percentages are likely upper limits.</p>';
     return;
   }
   const L=level(),a=AG();
@@ -404,6 +421,12 @@ function layersUI(){
   L.querySelectorAll("input[data-k]").forEach(i=>i.addEventListener("change",()=>{vis[i.dataset.k]=i.checked;draw()}));
   L.querySelector("#op").addEventListener("input",e=>{vis.op=+e.target.value;document.getElementById("opv").textContent=vis.op+"%";const d=box.querySelector(".data");if(d)d.setAttribute("opacity",vis.op/100)});
 }
+const BANDS={};let TIP=null;
+function SEG(by,s){return TYPES.filter(t=>t!=="Undisturbed"&&by[t]>0).map(t=>'<i data-t="'+t+'" style="width:'+(100*by[t]/s).toFixed(2)+'%;background:var(--d-'+TVAR[t]+')"></i>').join("")}
+function ALLROW(T1){const s=Object.values(T1).reduce((a,b)=>a+b,0),d=s-T1["Undisturbed"];BANDS._all={p:"all land in Ut&#39;akhgit",by:T1,s:s};return '<div class="ar"><div class="ih3"><span></span><span class="vn">All land in Ut&#39;akhgit</span><b>'+f1(100*d/s)+'%</b></div><div class="bb2" data-b="_all">'+SEG(T1,s)+'</div></div>'}
+function tipHide(){if(TIP)TIP.style.display="none"}
+function tipShow(e,d,hot){if(!TIP){TIP=document.createElement("div");TIP.id="tip";document.body.appendChild(TIP)}const dd=d.s-d.by.Undisturbed;TIP.innerHTML='<div class="th">'+f1(100*dd/d.s)+'% of '+d.p+' is disturbed</div>'+TYPES.filter(t=>t!=="Undisturbed"&&d.by[t]>0.0005).sort((a,b)=>d.by[b]-d.by[a]).map(t=>'<div'+(t===hot?' class="hot"':'')+'><i style="background:var(--d-'+TVAR[t]+')"></i>'+t+': '+f1(100*d.by[t]/d.s)+'% <span>('+(d.by[t]<10?d.by[t].toFixed(2):f1(d.by[t]))+' km²)</span></div>').join("");TIP.style.display="block";const w=TIP.offsetWidth;let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;TIP.style.left=x+"px";TIP.style.top=y+"px"}
+function TIPBIND(root){root.querySelectorAll(".bb2").forEach(b=>{const d=BANDS[b.dataset.b];b.addEventListener("mousemove",e=>{const el=e.target.closest("i");if(!el){tipHide();return}tipShow(e,d,el.dataset.t)});b.addEventListener("mouseleave",tipHide)})}
 function legend(){
   const L=document.getElementById("leg");
   if(mode==="C"){
@@ -414,10 +437,10 @@ function legend(){
       LC.querySelectorAll("li[data-d]").forEach(li=>li.querySelector("input").addEventListener("change",e=>{vis.dc[li.dataset.d]=e.target.checked;draw()}))}
     const im=document.getElementById("imp");
     if(im){const rows=VALS.map(v=>{const o=OV[v.id];if(!o)return null;const s=Object.values(o.by).reduce((a,b)=>a+b,0),d=s-o.by.Undisturbed;return{v,o,s,d,p:100*d/s}}).filter(Boolean).sort((a,b)=>b.p-a.p);
-      im.innerHTML=rows.map(r=>{const segs=TYPES.filter(t=>t!=="Undisturbed"&&r.o.by[t]>0).map(t=>'<i title="'+t+': '+f1(r.o.by[t])+' km²" style="width:'+(100*r.o.by[t]/r.s).toFixed(2)+'%;background:var(--d-'+TVAR[t]+')"></i>').join("");
+      im.innerHTML=ALLROW(T1)+rows.map(r=>{const segs=(BANDS[r.v.id]={p:'the '+r.v.n+' area',by:r.o.by,s:r.s},SEG(r.o.by,r.s));
         const top=TYPES.filter(t=>t!=="Undisturbed").sort((a,b)=>r.o.by[b]-r.o.by[a])[0];
-        return '<div class="ir'+(vis.only===r.v.id?' act':'')+'" data-id="'+r.v.id+'" tabindex="0" title="'+esc(r.v.n)+': '+f1(r.p)+'% disturbed"><div class="ih"><label class="vk"><input type="checkbox" class="vc" aria-label="Show '+esc(r.v.n)+' on the map"'+(vis.v[r.v.id]?" checked":"")+'></label><span>'+esc(r.v.n)+'</span><div class="ib" style="--avg:'+f1(100*(LAND-OV._und)/LAND)+'%">'+segs+'</div><b>'+f1(r.p)+'%</b></div><div class="is">'+(r.d<10?r.d.toFixed(2):f1(r.d))+' of '+(r.s<10?r.s.toFixed(2):f1(r.s))+' km² · mostly '+top+'</div></div>'}).join("");
-      const sync=()=>im.querySelectorAll(".ir").forEach(e=>e.classList.toggle("act",e.dataset.id===vis.only));
+        return '<div class="ir'+(vis.only===r.v.id?' act':'')+'" data-id="'+r.v.id+'" tabindex="0" aria-label="'+esc(r.v.n)+': '+f1(r.p)+'% of its area is disturbed"><div class="ih3"><label class="vk"><input type="checkbox" class="vc" aria-label="Show '+esc(r.v.n)+' on the map"'+(vis.v[r.v.id]?" checked":"")+'></label><span class="vn">'+esc(r.v.n)+'</span><b>'+f1(r.p)+'%</b></div><div class="bb2" data-b="'+r.v.id+'">'+segs+'</div><div class="is"><div class="isum">'+(r.d<10?r.d.toFixed(2):f1(r.d))+' of '+(r.s<10?r.s.toFixed(2):f1(r.s))+' km² on disturbed land</div>'+TYPES.filter(t=>t!=="Undisturbed"&&r.o.by[t]>0.0005).sort((a,b)=>r.o.by[b]-r.o.by[a]).map(t=>'<div class="ibk"><i style="background:var(--d-'+TVAR[t]+')"></i><span>'+t+'</span><span>'+(r.o.by[t]<10?r.o.by[t].toFixed(2):f1(r.o.by[t]))+' km²</span><span>'+f1(100*r.o.by[t]/r.s)+'%</span></div>').join("")+'</div></div>'}).join("");
+      TIPBIND(im);const sync=()=>im.querySelectorAll(".ir").forEach(e=>e.classList.toggle("act",e.dataset.id===vis.only));
       im.querySelectorAll(".vc").forEach(c=>{const id=c.closest(".ir").dataset.id;c.addEventListener("click",e=>e.stopPropagation());c.addEventListener("change",()=>{vis.v[id]=c.checked;if(vis.only)vis.only=null;const li=document.querySelector('#leg li[data-t="'+id+'"] input');if(li)li.checked=c.checked;sync();draw()})});
       im.querySelectorAll(".ir").forEach(e=>{const go=()=>{vis.only=vis.only===e.dataset.id?null:e.dataset.id;sync();draw()};e.addEventListener("click",go);e.addEventListener("keydown",k=>{if(k.key==="Enter"||k.key===" "){k.preventDefault();go()}})});
       const sv=document.getElementById("showv");
@@ -467,3 +490,5 @@ document.getElementById("tabC").addEventListener("click",()=>setMode("C"));
 setMode("E");
 let rt;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(draw,60)}).observe(box);
 </script>
+
+</body></html>
